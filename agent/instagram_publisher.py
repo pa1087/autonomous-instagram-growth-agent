@@ -1,14 +1,18 @@
-"""Publish a JPEG image to an authorized Instagram Professional account."""
+"""Publish a JPEG image through the Instagram Login API (no Facebook Page)."""
 import os
 import time
+
 import requests
 
+
 def publish_image(image_url, caption):
+    """Create and publish an image using an Instagram User access token."""
     user_id = os.environ["IG_USER_ID"]
     token = os.environ["IG_ACCESS_TOKEN"]
-    version = os.getenv("META_GRAPH_API_VERSION", "v26.0")
-    base = f"https://graph.facebook.com/{version}/{user_id}"
+    version = os.getenv("INSTAGRAM_API_VERSION", "v27.0")
+    base = f"https://graph.instagram.com/{version}/{user_id}"
     session = requests.Session()
+
     created = session.post(
         f"{base}/media",
         data={
@@ -24,9 +28,9 @@ def publish_image(image_url, caption):
     if not creation_id:
         raise RuntimeError(f"Instagram media container response lacked id: {created.text}")
 
-    # Meta may still be fetching/processing the public image after container creation.
-    status_url = f"https://graph.facebook.com/{version}/{creation_id}"
-    for attempt in range(12):
+    # Instagram may still be fetching/processing the public image URL.
+    status_url = f"https://graph.instagram.com/{version}/{creation_id}"
+    for _ in range(12):
         status = session.get(
             status_url,
             params={"fields": "status_code", "access_token": token},
@@ -34,10 +38,10 @@ def publish_image(image_url, caption):
         )
         status.raise_for_status()
         status_code = status.json().get("status_code")
-        if status_code == "FINISHED":
+        if status_code in ("FINISHED", "PUBLISHED"):
             break
-        if status_code == "ERROR":
-            raise RuntimeError(f"Instagram media container failed: {status.text}")
+        if status_code in ("ERROR", "EXPIRED"):
+            raise RuntimeError(f"Instagram media container failed ({status_code}): {status.text}")
         time.sleep(5)
     else:
         raise TimeoutError(f"Instagram media container did not finish processing: {creation_id}")
