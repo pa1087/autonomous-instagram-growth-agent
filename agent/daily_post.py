@@ -20,12 +20,12 @@ def caption_for(post):
     tags = "#Ikigai #DailyReflection #PurposefulLiving #Mindset #PersonalGrowth"
     return f'{post["text"]}\n\n{post["attribution"]}.\n\n{tags}'
 
-def commit_asset_and_state(image_path):
-    """Commit generated public image to the repo so Meta can fetch its URL."""
+def commit_and_push(paths, message):
+    """Commit selected generated files and push with the workflow token."""
     subprocess.run(["git", "config", "user.name", "instagram-growth-agent"], cwd=ROOT, check=True)
     subprocess.run(["git", "config", "user.email", "actions@users.noreply.github.com"], cwd=ROOT, check=True)
-    subprocess.run(["git", "add", str(image_path.relative_to(ROOT)), "content/published.json"], cwd=ROOT, check=True)
-    subprocess.run(["git", "commit", "-m", "Publish daily Instagram content asset"], cwd=ROOT, check=True)
+    subprocess.run(["git", "add", *[str(Path(p).relative_to(ROOT)) for p in paths]], cwd=ROOT, check=True)
+    subprocess.run(["git", "commit", "-m", message], cwd=ROOT, check=True)
     subprocess.run(["git", "push"], cwd=ROOT, check=True)
 
 def main():
@@ -35,7 +35,7 @@ def main():
     args = parser.parse_args()
     now = datetime.now(ZoneInfo(TZ))
     if not args.force and not args.preview and now.hour != HOUR:
-        print(f"Outside posting hour: {now.isoformat()}; expected {HOUR}:00–{HOUR+1:02d}:00 {TZ}")
+        print(f"Outside posting hour: {now.isoformat()}; expected {HOUR:02d}:00–{HOUR+1:02d}:00 {TZ}")
         return
     date_key = now.date().isoformat()
     history = load_history()
@@ -51,9 +51,12 @@ def main():
         return
     if not os.getenv("GITHUB_REPOSITORY"):
         raise RuntimeError("GITHUB_REPOSITORY is required to construct the public asset URL.")
+    if not os.getenv("IG_USER_ID") or not os.getenv("IG_ACCESS_TOKEN"):
+        raise RuntimeError("Missing IG_USER_ID or IG_ACCESS_TOKEN GitHub Actions secret.")
     repo = os.environ["GITHUB_REPOSITORY"]
     branch = os.getenv("GITHUB_REF_NAME", "main")
-    # Use raw URL on the branch; wait briefly for GitHub's public raw edge after push.
+    # Publish the JPEG to the public repository BEFORE Meta fetches its URL.
+    commit_and_push([image_path], "Add daily Instagram image asset")
     image_url = f"https://raw.githubusercontent.com/{repo}/{branch}/assets/published/{filename}"
     media_id = publish_image(image_url, caption_for(post))
     save_history({
@@ -63,7 +66,7 @@ def main():
         "image": f"assets/published/{filename}",
         "published_at": now.isoformat(),
     })
-    commit_asset_and_state(image_path)
+    commit_and_push([ROOT / "content" / "published.json"], "Record published Instagram post")
     print(f"Published Instagram media {media_id} for {date_key}")
 
 if __name__ == "__main__":
