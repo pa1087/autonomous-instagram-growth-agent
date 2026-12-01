@@ -1,0 +1,70 @@
+"""Daily, idempotent Instagram post runner."""
+import argparse
+import json
+import os
+import subprocess
+from datetime import datetime
+from pathlib import Path
+from zoneinfo import ZoneInfo
+
+from .content_engine import choose_post, load_history, save_history
+from .image_generator import render
+from .instagram_publisher import publish_image
+
+ROOT = Path(__file__).resolve().parents[1]
+TZ = os.getenv("POSTING_TIMEZONE", "America/New_York")
+HOUR = int(os.getenv("POSTING_HOUR", "8"))
+ASSET_DIR = ROOT / "assets" / "published"
+
+def caption_for(post):
+    tags = "#Ikigai #DailyReflection #PurposefulLiving #Mindset #PersonalGrowth"
+    return f'{post["text"]}\n\n{post["attribution"]}.\n\n{tags}'
+
+def commit_asset_and_state(image_path):
+    """Commit generated public image to the repo so Meta can fetch its URL."""
+    subprocess.run(["git", "config", "user.name", "instagram-growth-agent"], cwd=ROOT, check=True)
+    subprocess.run(["git", "config", "user.email", "actions@users.noreply.github.com"], cwd=ROOT, check=True)
+    subprocess.run(["git", "add", str(image_path.relative_to(ROOT)), "content/published.json"], cwd=ROOT, check=True)
+    subprocess.run(["git", "commit", "-m", "Publish daily Instagram content asset"], cwd=ROOT, check=True)
+    subprocess.run(["git", "push"], cwd=ROOT, check=True)
+
+def main():
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--preview", action="store_true")
+    parser.add_argument("--force", action="store_true")
+    args = parser.parse_args()
+    now = datetime.now(ZoneInfo(TZ))
+    if not args.force and not args.preview and now.hour != HOUR:
+        print(f"Outside posting hour: {now.isoformat()}; expected {HOUR}:00–{HOUR+1:02d}:00 {TZ}")
+        return
+    date_key = now.date().isoformat()
+    history = load_history()
+    if not args.force and any(item.get("date") == date_key for item in history):
+        print(f"Already published for {date_key}; skipping.")
+        return
+    post = choose_post(history=history)
+    filename = f"{date_key}-{post['id']}.jpg"
+    image_path = ASSET_DIR / filename
+    render(post, image_path)
+    if args.preview:
+        print(json.dumps({"post": post, "image": str(image_path), "caption": caption_for(post)}, indent=2))
+        return
+    if not os.getenv("GITHUB_REPOSITORY"):
+        raise RuntimeError("GITHUB_REPOSITORY is required to construct the public asset URL.")
+    repo = os.environ["GITHUB_REPOSITORY"]
+    branch = os.getenv("GITHUB_REF_NAME", "main")
+    # Use raw URL on the branch; wait briefly for GitHub's public raw edge after push.
+    image_url = f"https://raw.githubusercontent.com/{repo}/{branch}/assets/published/{filename}"
+    media_id = publish_image(image_url, caption_for(post))
+    save_history({
+        "date": date_key,
+        "content_id": post["id"],
+        "media_id": media_id,
+        "image": f"assets/published/{filename}",
+        "published_at": now.isoformat(),
+    })
+    commit_asset_and_state(image_path)
+    print(f"Published Instagram media {media_id} for {date_key}")
+
+if __name__ == "__main__":
+    main()
