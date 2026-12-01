@@ -40,5 +40,173 @@
     "theme": "Presence",
     "text": "Be present for the small moments. A good life is experienced one ordinary day at a time.",
     "attribution": "An original reflection inspired by themes in Ikigai"
+  },
+  {
+    "id": "begin-again",
+    "theme": "Growth",
+    "text": "Every morning offers a quiet chance to begin again, with a little more understanding than yesterday.",
+    "attribution": "An original reflection inspired by themes in Ikigai"
+  },
+  {
+    "id": "small-joys",
+    "theme": "Joy",
+    "text": "Notice what brings you a little joy, then make a little more room for it.",
+    "attribution": "An original reflection inspired by themes in Ikigai"
+  },
+  {
+    "id": "meaningful-work",
+    "theme": "Work",
+    "text": "Meaning can grow when you bring care to the work that is already in your hands.",
+    "attribution": "An original reflection inspired by themes in Ikigai"
+  },
+  {
+    "id": "slow-progress",
+    "theme": "Patience",
+    "text": "Not every worthwhile thing grows quickly. Give good habits the time they need.",
+    "attribution": "An original reflection inspired by themes in Ikigai"
+  },
+  {
+    "id": "listen-well",
+    "theme": "Relationships",
+    "text": "A thoughtful conversation can make an ordinary day feel richer.",
+    "attribution": "An original reflection inspired by themes in Ikigai"
+  },
+  {
+    "id": "learn-daily",
+    "theme": "Learning",
+    "text": "Keep learning something small. Curiosity keeps the world feeling open.",
+    "attribution": "An original reflection inspired by themes in Ikigai"
+  },
+  {
+    "id": "healthy-rhythm",
+    "theme": "Balance",
+    "text": "Rest is not the opposite of progress; it is part of a rhythm you can sustain.",
+    "attribution": "An original reflection inspired by themes in Ikigai"
+  },
+  {
+    "id": "serve-others",
+    "theme": "Community",
+    "text": "A life feels more connected when your strengths become useful to someone else.",
+    "attribution": "An original reflection inspired by themes in Ikigai"
+  },
+  {
+    "id": "be-yourself",
+    "theme": "Authenticity",
+    "text": "You do not need to copy someone else's path to make your own days meaningful.",
+    "attribution": "An original reflection inspired by themes in Ikigai"
+  },
+  {
+    "id": "craft-repeat",
+    "theme": "Practice",
+    "text": "A skill becomes part of you through patient practice, not through one perfect attempt.",
+    "attribution": "An original reflection inspired by themes in Ikigai"
+  },
+  {
+    "id": "ordinary-moments",
+    "theme": "Presence",
+    "text": "The ordinary moments you pay attention to often become the moments you remember.",
+    "attribution": "An original reflection inspired by themes in Ikigai"
+  },
+  {
+    "id": "choose-focus",
+    "theme": "Focus",
+    "text": "Give today's attention to one worthwhile thing before scattering it across a hundred distractions.",
+    "attribution": "An original reflection inspired by themes in Ikigai"
+  },
+  {
+    "id": "stay-connected",
+    "theme": "Belonging",
+    "text": "Make time for the people with whom you can be fully yourself.",
+    "attribution": "An original reflection inspired by themes in Ikigai"
+  },
+  {
+    "id": "purpose-evolves",
+    "theme": "Purpose",
+    "text": "Your sense of purpose can change as you grow; let it develop with you.",
+    "attribution": "An original reflection inspired by themes in Ikigai"
+  },
+  {
+    "id": "healthy-habits",
+    "theme": "Habits",
+    "text": "Small habits are promises you keep to the person you are becoming.",
+    "attribution": "An original reflection inspired by themes in Ikigai"
+  },
+  {
+    "id": "quiet-confidence",
+    "theme": "Confidence",
+    "text": "Trust the steady effort no one applauds; it is still moving you forward.",
+    "attribution": "An original reflection inspired by themes in Ikigai"
+  },
+  {
+    "id": "simple-living",
+    "theme": "Simplicity",
+    "text": "A simpler day can leave more room for what matters most.",
+    "attribution": "An original reflection inspired by themes in Ikigai"
+  },
+  {
+    "id": "keep-exploring",
+    "theme": "Curiosity",
+    "text": "Follow the interests that make you ask one more question.",
+    "attribution": "An original reflection inspired by themes in Ikigai"
+  },
+  {
+    "id": "kindness",
+    "theme": "Kindness",
+    "text": "A small act of kindness can give another person's day a different direction.",
+    "attribution": "An original reflection inspired by themes in Ikigai"
+  },
+  {
+    "id": "patient-ambition",
+    "theme": "Ambition",
+    "text": "Move toward your goals with energy, but let patience set the pace.",
+    "attribution": "An original reflection inspired by themes in Ikigai"
+  },
+  {
+    "id": "mindful-work",
+    "theme": "Work",
+    "text": "Do the next task with care instead of worrying about every task ahead.",
+    "attribution": "An original reflection inspired by themes in Ikigai"
+  },
+  {
+    "id": "meaningful-rest",
+    "theme": "Rest",
+    "text": "Protect a little time to pause, breathe, and return with a clearer mind.",
+    "attribution": "An original reflection inspired by themes in Ikigai"
+  },
+  {
+    "id": "life-in-balance",
+    "theme": "Balance",
+    "text": "A good life is not one perfect achievement; it is many parts cared for over time.",
+    "attribution": "An original reflection inspired by themes in Ikigai"
+  },
+  {
+    "id": "small-courage",
+    "theme": "Courage",
+    "text": "Sometimes courage is simply taking the next honest step while the whole path is still unclear.",
+    "attribution": "An original reflection inspired by themes in Ikigai"
+  },
+  {
+    "id": "shared-growth",
+    "theme": "Community",
+    "text": "We often grow in ways we could not have managed alone.",
+    "attribution": "An original reflection inspired by themes in Ikigai"
+  },
+  {
+    "id": "enjoy-process",
+    "theme": "Practice",
+    "text": "Let yourself enjoy getting better, not just reaching the finish line.",
+    "attribution": "An original reflection inspired by themes in Ikigai"
+  },
+  {
+    "id": "daily-purpose",
+    "theme": "Purpose",
+    "text": "Purpose can be found in how you show up today, not only in what you hope to achieve someday.",
+    "attribution": "An original reflection inspired by themes in Ikigai"
+  },
+  {
+    "id": "make-time",
+    "theme": "Priorities",
+    "text": "What matters deserves a place in your calendar, not only in your intentions.",
+    "attribution": "An original reflection inspired by themes in Ikigai"
   }
 ]
