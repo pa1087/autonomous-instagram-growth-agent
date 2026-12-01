@@ -1,0 +1,44 @@
+[
+  {
+    "id": "purpose-small-steps",
+    "theme": "Purpose",
+    "text": "A meaningful life is often built from small things done with care, again and again.",
+    "attribution": "An original reflection inspired by themes in Ikigai"
+  },
+  {
+    "id": "craft-patience",
+    "theme": "Craft",
+    "text": "Give your attention to the work in front of you. Small improvements become a quiet kind of progress.",
+    "attribution": "An original reflection inspired by themes in Ikigai"
+  },
+  {
+    "id": "community",
+    "theme": "Community",
+    "text": "A sense of purpose grows stronger when what matters to you also brings value to someone else.",
+    "attribution": "An original reflection inspired by themes in Ikigai"
+  },
+  {
+    "id": "curiosity",
+    "theme": "Curiosity",
+    "text": "Stay curious about ordinary days. Sometimes the next meaningful step begins with a simple question.",
+    "attribution": "An original reflection inspired by themes in Ikigai"
+  },
+  {
+    "id": "balance",
+    "theme": "Balance",
+    "text": "You do not need to rush toward a grand purpose. Make room for the people and practices that make today worthwhile.",
+    "attribution": "An original reflection inspired by themes in Ikigai"
+  },
+  {
+    "id": "consistency",
+    "theme": "Consistency",
+    "text": "A little progress, repeated with patience, can shape a life more than a burst of motivation.",
+    "attribution": "An original reflection inspired by themes in Ikigai"
+  },
+  {
+    "id": "presence",
+    "theme": "Presence",
+    "text": "Be present for the small moments. A good life is experienced one ordinary day at a time.",
+    "attribution": "An original reflection inspired by themes in Ikigai"
+  }
+]
