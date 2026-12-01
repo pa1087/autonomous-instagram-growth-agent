@@ -4,41 +4,53 @@ A free-first, GitHub Actions-powered Instagram publishing project. The first con
 
 ## Current implementation
 
+- Instagram-only authentication using **Business Login for Instagram**; no Facebook account or Facebook Page is required for this API flow.
 - Daily GitHub Actions schedule targeting 8:15 AM Eastern (two UTC cron triggers account for daylight saving time).
 - A Python runner verifies the local Eastern Time window and prevents duplicate posts on the same date.
 - A curated library of 35 original reflections.
 - Pillow renders 1080×1350 JPEG quote cards.
-- The generated JPEG is committed to this public repository before Meta fetches its public raw URL.
-- Instagram publishing uses Meta's two-step media-container and publish flow.
+- The generated JPEG is committed to this public repository before Instagram fetches its public raw URL.
+- Publishing uses Instagram's media-container and `media_publish` endpoints on `graph.instagram.com`.
 - Published media IDs and dates are recorded in `content/published.json`.
 - Manual workflow dispatch supports a safe `preview` mode and a `publish` mode.
 
-## Account and API requirements
+## Instagram account and Meta app setup
 
-This repository does not create, own, or log in to an Instagram account. The account owner must create or convert an account to **Creator** or **Business**, create a Meta developer app, authorize it, and provide the required credentials as GitHub Actions secrets.
+The account must be a **Creator** or **Business** professional account. The Instagram Login API does not require a Facebook Page to be linked. A Meta developer app is still required because Meta operates the official Instagram API.
 
-The current code uses the Graph API Facebook Login host (`graph.facebook.com`). The app must be configured for a compatible Instagram professional-account publishing flow and permissions. Meta also offers an Instagram Login flow with different hostnames and permission names; do not mix tokens/permissions between login types. Consult Meta's current official documentation:
-- [Instagram Platform — Content Publishing](https://developers.facebook.com/docs/instagram-platform/instagram-api-with-instagram-login/content-publishing/)
-- [Instagram Platform documentation](https://developers.facebook.com/docs/instagram-platform/)
+1. Open [Meta for Developers](https://developers.facebook.com/) and create an app.
+2. Add the **Instagram** product and choose **API setup with Instagram Login** / **Business Login for Instagram**.
+3. Configure Business Login settings and the requested permissions:
+   - `instagram_business_basic`
+   - `instagram_business_content_publish`
+4. Add your Instagram professional account to the app as a tester if the app is in Development mode, then accept the tester invitation in Instagram.
+5. Use the app's Instagram API setup flow to authorize the account and generate an Instagram User access token. Record the Instagram-scoped user ID shown by the setup flow.
+6. Use a **long-lived** Instagram User access token for the scheduled publisher. Meta documents long-lived tokens as valid for 60 days; refresh before expiry. Never share the app secret or token in chat or commit them to this repository.
+
+Official documentation:
+- [Instagram API with Instagram Login](https://developers.facebook.com/documentation/instagram-platform/instagram-api-with-instagram-login)
+- [Business Login for Instagram and token exchange/refresh](https://developers.facebook.com/documentation/instagram-platform/instagram-api-with-instagram-login/business-login)
+- [Content Publishing](https://developers.facebook.com/documentation/instagram-platform/content-publishing)
 
 ## GitHub setup
 
-1. Open **Settings → Actions → General → Workflow permissions** and enable **Read and write permissions**.
+1. Open **Settings → Actions → General → Workflow permissions** and enable **Read and write permissions**. The workflow commits the generated image and publishing history.
 2. Add repository secrets under **Settings → Secrets and variables → Actions → Secrets**:
-   - `IG_USER_ID`: Instagram professional account ID for the chosen API login flow.
-   - `IG_ACCESS_TOKEN`: valid access token with the matching publishing permission.
+   - `IG_USER_ID`: Instagram-scoped user ID from the Instagram Login setup.
+   - `IG_ACCESS_TOKEN`: long-lived Instagram User access token with `instagram_business_basic` and `instagram_business_content_publish`.
 3. Optional repository variable:
-   - `META_GRAPH_API_VERSION`: defaults to `v26.0` (check Meta's changelog for the currently supported version).
+   - `INSTAGRAM_API_VERSION`: defaults to `v27.0`; update it when Meta releases a newer supported version.
 4. Open **Actions → Daily Instagram Post → Run workflow** and choose `preview` first. This generates a preview without publishing or requiring Instagram credentials.
-5. Choose `publish` only after the Meta app, account, permissions, and secrets are configured.
+5. Choose `publish` only after the Instagram app, account, permissions, and secrets are configured.
 
 ## Schedule and free-tier notes
 
 - Schedule target: 8:15 AM America/New_York.
 - GitHub Actions scheduled jobs are best-effort and can be delayed; exact-minute publishing is not guaranteed.
 - The project uses free/open-source Python packages and GitHub Actions within the repository's included usage limits. It does not call a paid AI API.
-- The generated image is stored in the public repository so Meta can fetch it. Do not place private content in this public repository.
+- The generated image is stored in the public repository so Instagram can fetch it. Do not place private content in this public repository.
 - GitHub Actions minutes/storage and Meta API availability are subject to their respective free-tier terms and limits.
+- Instagram long-lived access tokens expire after 60 days unless refreshed. Refresh the token before expiry and replace the `IG_ACCESS_TOKEN` repository secret with the refreshed value.
 
 ## Local development
 
