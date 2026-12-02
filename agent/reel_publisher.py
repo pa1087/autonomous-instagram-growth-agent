@@ -86,7 +86,15 @@ def publish_reel(video_url, caption, search_query=None, audio_id=None, embedded_
         },
         timeout=60,
     )
-    created.raise_for_status()
+    if not created.ok:
+        try:
+            error_payload = created.json()
+        except ValueError:
+            error_payload = {"raw_response": created.text[:4000]}
+        raise RuntimeError(
+            "Instagram Reel container creation failed "
+            f"(HTTP {created.status_code}): {json.dumps(error_payload, ensure_ascii=False)}"
+        )
     creation_id = created.json().get("id")
     if not creation_id:
         raise RuntimeError(f"Instagram Reel container response lacked id: {created.text}")
