@@ -36,6 +36,9 @@ def main():
         raise RuntimeError("Missing Instagram GitHub Actions secrets.")
 
     now = datetime.now(ZoneInfo(TZ))
+    if not args.force and now.hour != 9:
+        print(f"Outside 9:30 AM Eastern posting hour ({now.isoformat()}); skipping this DST-alternate cron.")
+        return
     date_key = now.date().isoformat()
     history = load_history()
     if not args.force and any(
