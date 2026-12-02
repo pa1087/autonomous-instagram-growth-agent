@@ -55,14 +55,14 @@ def find_trending_music(session=None, search_query=None, audio_id=None):
     return eligible[0], tracks
 
 
-def publish_reel(video_url, caption, search_query=None, audio_id=None):
+def publish_reel(video_url, caption, search_query=None, audio_id=None, embedded_audio=False):
     user_id = os.environ["IG_USER_ID"]
     token = os.environ["IG_ACCESS_TOKEN"]
     session = requests.Session()
-    track, tracks = find_trending_music(
+    track, tracks = (None, []) if embedded_audio else find_trending_music(
         session, search_query=search_query, audio_id=audio_id
     )
-    audio_config = {
+    audio_config = None if embedded_audio else {
         "audio_id": track["audio_id"],
         "audio_volume": 100,
         "video_volume": 0,
@@ -73,7 +73,7 @@ def publish_reel(video_url, caption, search_query=None, audio_id=None):
             "media_type": "REELS",
             "video_url": video_url,
             "caption": caption,
-            "audio_configuration": json.dumps(audio_config),
+            **({"audio_configuration": json.dumps(audio_config)} if audio_config else {}),
             "share_to_feed": "true",
             "access_token": token,
         },
