@@ -7,7 +7,14 @@ import requests
 
 
 def _base():
-    version = os.getenv("INSTAGRAM_API_VERSION", "v27.0")
+    # GitHub Actions may pass an empty repository variable when it is unset.
+    # Treat an empty value the same as a missing value so URLs never become
+    # https://graph.facebook.com//...
+    version = (os.getenv("INSTAGRAM_API_VERSION") or "v27.0").strip()
+    if not version:
+        version = "v27.0"
+    if not version.startswith("v"):
+        version = f"v{version}"
     return f"https://graph.facebook.com/{version}"
 
 
