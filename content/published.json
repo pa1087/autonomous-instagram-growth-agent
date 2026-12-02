@@ -36,5 +36,16 @@
     "media_id": "17932192737441840",
     "image": "assets/published/2026-12-02-be-yourself.jpg",
     "published_at": "2026-12-02T09:03:48.869470-05:00"
+  },
+  {
+    "date": "2026-12-02",
+    "slot": "mahabharata",
+    "content_id": "gita-equanimity",
+    "media_id": "18506222452096085",
+    "media_type": "REEL",
+    "audio_source": "assets/music/krishna-mahabharata-flute.mp3",
+    "image": "assets/published/mahabharata-reel-20261202-134024.jpg",
+    "video": "assets/published/mahabharata-reel-20261202-134024.mp4",
+    "published_at": "2026-12-02T13:40:24.218010-05:00"
   }
 ]
