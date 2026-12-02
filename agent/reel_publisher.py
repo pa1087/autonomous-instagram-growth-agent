@@ -1,7 +1,6 @@
-"""Find Meta-authorized trending audio and publish a Reel with that audio."""
+"""Publish Instagram Reels with an explicitly selected Meta-authorized audio track."""
 import json
 import os
-import random
 import time
 
 import requests
@@ -12,7 +11,12 @@ def _base():
     return f"https://graph.facebook.com/{version}"
 
 
-def find_trending_music(session=None, search_query=None):
+def find_trending_music(session=None, search_query=None, audio_id=None):
+    """Select a usable track by exact configured ID, or by catalogue search.
+
+    An explicit audio ID avoids relying on undocumented/free-text catalogue search.
+    The ID must be available to this Instagram professional account.
+    """
     user_id = os.environ["IG_USER_ID"]
     token = os.environ["IG_ACCESS_TOKEN"]
     session = session or requests.Session()
@@ -22,12 +26,20 @@ def find_trending_music(session=None, search_query=None):
     response = session.get(f"{_base()}/ig_audio", params=params, timeout=45)
     response.raise_for_status()
     tracks = response.json().get("audio", [])
-    if not tracks:
-        raise RuntimeError(f'Meta returned no eligible music for search "{search_query or "trending"}".')
+
     eligible = [
         track for track in tracks
         if track.get("audio_id") and int(track.get("duration_in_ms") or 0) >= 8000
     ]
+    if audio_id:
+        selected = next((t for t in eligible if str(t.get("audio_id")) == str(audio_id)), None)
+        if selected:
+            return selected, tracks
+        raise RuntimeError(
+            f"Configured Instagram audio ID {audio_id!r} was not returned as eligible "
+            "for this account. Confirm the ID is available to this professional account."
+        )
+
     if search_query:
         needle = search_query.casefold().replace(" ", "")
         eligible = [
@@ -37,17 +49,19 @@ def find_trending_music(session=None, search_query=None):
         ]
     if not eligible:
         raise RuntimeError(
-            f'No exact "{search_query}" match with a usable audio ID and duration. '
-            "Refusing to publish with unrelated music."
+            f'No eligible audio track matched "{search_query or "trending"}". '
+            "Set an explicit eligible audio ID or choose a different catalogue search."
         )
     return eligible[0], tracks
 
 
-def publish_reel(video_url, caption, search_query=None):
+def publish_reel(video_url, caption, search_query=None, audio_id=None):
     user_id = os.environ["IG_USER_ID"]
     token = os.environ["IG_ACCESS_TOKEN"]
     session = requests.Session()
-    track, tracks = find_trending_music(session, search_query=search_query)
+    track, tracks = find_trending_music(
+        session, search_query=search_query, audio_id=audio_id
+    )
     audio_config = {
         "audio_id": track["audio_id"],
         "audio_volume": 100,
