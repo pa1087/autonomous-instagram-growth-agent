@@ -208,5 +208,185 @@
     "theme": "Priorities",
     "text": "What matters deserves a place in your calendar, not only in your intentions.",
     "attribution": "An original reflection inspired by themes in Ikigai"
+  },
+  {
+    "id": "purpose-in-the-present",
+    "theme": "Purpose",
+    "text": "You do not have to solve your whole life today. Give this day one honest effort.",
+    "attribution": "An original reflection inspired by themes in Ikigai"
+  },
+  {
+    "id": "quiet-discipline",
+    "theme": "Discipline",
+    "text": "Discipline is choosing what matters, even when the mood to do it has not arrived.",
+    "attribution": "An original reflection inspired by themes in Ikigai"
+  },
+  {
+    "id": "room-to-grow",
+    "theme": "Growth",
+    "text": "Leave room to be a beginner. Progress becomes easier when pride stops demanding perfection.",
+    "attribution": "An original reflection inspired by themes in Ikigai"
+  },
+  {
+    "id": "people-who-ground-us",
+    "theme": "Relationships",
+    "text": "Make time for the people who remind you what matters beyond your to-do list.",
+    "attribution": "An original reflection inspired by themes in Ikigai"
+  },
+  {
+    "id": "work-with-meaning",
+    "theme": "Work",
+    "text": "Meaningful work is not always exciting; sometimes it is simply work done with care.",
+    "attribution": "An original reflection inspired by themes in Ikigai"
+  },
+  {
+    "id": "enough-for-today",
+    "theme": "Balance",
+    "text": "A day can be worthwhile without being extraordinary. Let enough be enough sometimes.",
+    "attribution": "An original reflection inspired by themes in Ikigai"
+  },
+  {
+    "id": "curiosity-opens-doors",
+    "theme": "Curiosity",
+    "text": "A curious mind finds possibilities where a hurried mind sees only routine.",
+    "attribution": "An original reflection inspired by themes in Ikigai"
+  },
+  {
+    "id": "rest-without-guilt",
+    "theme": "Rest",
+    "text": "You are allowed to rest before you are exhausted. Recovery belongs in a sustainable life.",
+    "attribution": "An original reflection inspired by themes in Ikigai"
+  },
+  {
+    "id": "choose-your-pace",
+    "theme": "Patience",
+    "text": "Your pace does not need to match someone else's timeline to be worth respecting.",
+    "attribution": "An original reflection inspired by themes in Ikigai"
+  },
+  {
+    "id": "kindness-to-self",
+    "theme": "Self-compassion",
+    "text": "Speak to yourself with the patience you would offer someone learning something difficult.",
+    "attribution": "An original reflection inspired by themes in Ikigai"
+  },
+  {
+    "id": "small-promises",
+    "theme": "Habits",
+    "text": "Keep one small promise to yourself today. Trust is built through repeated actions.",
+    "attribution": "An original reflection inspired by themes in Ikigai"
+  },
+  {
+    "id": "listen-before-answering",
+    "theme": "Relationships",
+    "text": "Listening fully is one of the simplest ways to show someone they matter.",
+    "attribution": "An original reflection inspired by themes in Ikigai"
+  },
+  {
+    "id": "make-space-for-joy",
+    "theme": "Joy",
+    "text": "Do not postpone every enjoyable thing until after the next milestone.",
+    "attribution": "An original reflection inspired by themes in Ikigai"
+  },
+  {
+    "id": "learn-from-detours",
+    "theme": "Learning",
+    "text": "A detour can teach you something the shortest route would never have shown you.",
+    "attribution": "An original reflection inspired by themes in Ikigai"
+  },
+  {
+    "id": "focus-on-one-thing",
+    "theme": "Focus",
+    "text": "Give one important thing your full attention; divided effort can make even simple work feel heavy.",
+    "attribution": "An original reflection inspired by themes in Ikigai"
+  },
+  {
+    "id": "purpose-through-service",
+    "theme": "Community",
+    "text": "Sometimes purpose becomes clearer when you ask who could benefit from what you know.",
+    "attribution": "An original reflection inspired by themes in Ikigai"
+  },
+  {
+    "id": "progress-you-cannot-see",
+    "theme": "Growth",
+    "text": "Some progress happens quietly—in your patience, your judgment, and the way you respond.",
+    "attribution": "An original reflection inspired by themes in Ikigai"
+  },
+  {
+    "id": "welcome-change",
+    "theme": "Change",
+    "text": "You can respect the person you used to be while making room for who you are becoming.",
+    "attribution": "An original reflection inspired by themes in Ikigai"
+  },
+  {
+    "id": "less-comparison",
+    "theme": "Authenticity",
+    "text": "Comparison measures your private beginning against someone else's visible chapter. Return to your own path.",
+    "attribution": "An original reflection inspired by themes in Ikigai"
+  },
+  {
+    "id": "daily-renewal",
+    "theme": "Presence",
+    "text": "A fresh start does not require a new year. It can begin with the next choice.",
+    "attribution": "An original reflection inspired by themes in Ikigai"
+  },
+  {
+    "id": "courage-to-ask",
+    "theme": "Courage",
+    "text": "Asking for help is not a failure of independence; it is often a wise use of it.",
+    "attribution": "An original reflection inspired by themes in Ikigai"
+  },
+  {
+    "id": "protect-attention",
+    "theme": "Mindfulness",
+    "text": "Your attention is limited. Spend it deliberately on people and work that deserve it.",
+    "attribution": "An original reflection inspired by themes in Ikigai"
+  },
+  {
+    "id": "make-time-for-health",
+    "theme": "Wellbeing",
+    "text": "Care for your body in ordinary ways, consistently. Wellbeing is built outside grand gestures.",
+    "attribution": "An original reflection inspired by themes in Ikigai"
+  },
+  {
+    "id": "value-of-routine",
+    "theme": "Habits",
+    "text": "A gentle routine can carry you through days when motivation is nowhere to be found.",
+    "attribution": "An original reflection inspired by themes in Ikigai"
+  },
+  {
+    "id": "create-not-compete",
+    "theme": "Creativity",
+    "text": "Make something because it expresses you, not only because it might impress someone.",
+    "attribution": "An original reflection inspired by themes in Ikigai"
+  },
+  {
+    "id": "accept-imperfection",
+    "theme": "Acceptance",
+    "text": "A meaningful life can contain unfinished plans, imperfect days, and lessons still being learned.",
+    "attribution": "An original reflection inspired by themes in Ikigai"
+  },
+  {
+    "id": "friendship-and-purpose",
+    "theme": "Belonging",
+    "text": "The right company does not make every road easy, but it can make the journey feel less lonely.",
+    "attribution": "An original reflection inspired by themes in Ikigai"
+  },
+  {
+    "id": "measure-what-matters",
+    "theme": "Priorities",
+    "text": "At the end of the day, notice what mattered—not just how much you managed to finish.",
+    "attribution": "An original reflection inspired by themes in Ikigai"
+  },
+  {
+    "id": "patient-decisions",
+    "theme": "Wisdom",
+    "text": "When a decision feels rushed, give yourself enough quiet to distinguish urgency from importance.",
+    "attribution": "An original reflection inspired by themes in Ikigai"
+  },
+  {
+    "id": "keep-showing-up",
+    "theme": "Consistency",
+    "text": "You do not need a dramatic breakthrough. Keep showing up for the small work that matters.",
+    "attribution": "An original reflection inspired by themes in Ikigai"
   }
 ]
