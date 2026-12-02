@@ -1,4 +1,4 @@
-"""Publish a JPEG image through the Instagram Login API (no Facebook Page)."""
+"""Publish a JPEG image through Instagram API Unified Login."""
 import os
 import time
 
@@ -6,11 +6,12 @@ import requests
 
 
 def publish_image(image_url, caption):
-    """Create and publish an image using an Instagram User access token."""
+    """Create and publish an image using a Unified Login system-user token."""
     user_id = os.environ["IG_USER_ID"]
     token = os.environ["IG_ACCESS_TOKEN"]
     version = os.getenv("INSTAGRAM_API_VERSION", "v27.0")
-    base = f"https://graph.instagram.com/{version}/{user_id}"
+    # Unified Login uses the Facebook Graph API host, not graph.instagram.com.
+    base = f"https://graph.facebook.com/{version}/{user_id}"
     session = requests.Session()
 
     created = session.post(
@@ -18,7 +19,6 @@ def publish_image(image_url, caption):
         data={
             "image_url": image_url,
             "caption": caption,
-            "alt_text": "An original daily reflection inspired by themes in Ikigai.",
             "access_token": token,
         },
         timeout=60,
@@ -29,7 +29,7 @@ def publish_image(image_url, caption):
         raise RuntimeError(f"Instagram media container response lacked id: {created.text}")
 
     # Instagram may still be fetching/processing the public image URL.
-    status_url = f"https://graph.instagram.com/{version}/{creation_id}"
+    status_url = f"https://graph.facebook.com/{version}/{creation_id}"
     for _ in range(12):
         status = session.get(
             status_url,
