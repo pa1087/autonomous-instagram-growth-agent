@@ -43,7 +43,7 @@ def main():
     args = parser.parse_args()
 
     now = datetime.now(ZoneInfo(TZ))
-    if not args.force and not args.preview and (now.hour, now.minute) != (HOUR, MINUTE):
+    if not args.force and not args.preview and now.hour != HOUR:
         print(f"Outside posting time: {now.isoformat()}; expected {HOUR:02d}:{MINUTE:02d} {TZ}")
         return
 
