@@ -5,5 +5,17 @@
     "media_id": "18113179448194385",
     "image": "assets/published/2026-12-01-patient-ambition.jpg",
     "published_at": "2026-12-01T20:13:21.067164-05:00"
+  },
+  {
+    "date": "2026-12-01",
+    "content_id": "curiosity",
+    "media_id": "18122261897089629",
+    "media_type": "REEL",
+    "audio_id": "2101357253846242",
+    "audio_title": "Louie V (feat. Gurlez Akhtar)",
+    "audio_artist": "Cheema Y, Gur Sidhu",
+    "image": "assets/published/reel-20261201-202901.jpg",
+    "video": "assets/published/reel-20261201-202901.mp4",
+    "published_at": "2026-12-01T20:29:01.257375-05:00"
   }
 ]
