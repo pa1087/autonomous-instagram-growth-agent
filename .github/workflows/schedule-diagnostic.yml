@@ -1,6 +1,9 @@
 name: Temporary Schedule Diagnostic
 
 on:
+  push:
+    branches:
+      - main
   schedule:
     # Offset from minute zero to avoid the busiest scheduler boundary.
     # UTC is used here deliberately to isolate timezone parsing from scheduling.
