@@ -48,8 +48,8 @@ def render(post, output_path):
         draw.text((x, y), line, font=font, fill=INK)
         y += line_height
     draw.line((W//2-55, 1115, W//2+55, 1115), fill=ACCENT, width=3)
-    draw.text((100, 1160), "Inspired by themes in IKIGAI", font=_font(25), fill=MUTED)
-    draw.text((100, 1205), "Original reflection • Not a book quotation", font=_font(19), fill=MUTED)
+    draw.text((100, 1160), post.get("series_label", "Inspired by themes in IKIGAI"), font=_font(25), fill=MUTED)
+    draw.text((100, 1205), post.get("footer_line", "Original reflection • Not a book quotation"), font=_font(19), fill=MUTED)
     Path(output_path).parent.mkdir(parents=True, exist_ok=True)
     image.save(output_path, "JPEG", quality=92, optimize=True)
     return str(output_path)
