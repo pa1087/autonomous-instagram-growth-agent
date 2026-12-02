@@ -15,6 +15,7 @@ ROOT = Path(__file__).resolve().parents[1]
 TZ = os.getenv("POSTING_TIMEZONE", "America/New_York")
 CONTENT_FILE = ROOT / "content" / "mahabharata.json"
 ASSET_DIR = ROOT / "assets" / "published"
+MUSIC_FILE = ROOT / "assets" / "music" / "krishna-mahabharata-flute.mp3"
 SLOT = "mahabharata"
 
 
@@ -53,7 +54,7 @@ def main():
     stamp = now.strftime("%Y%m%d-%H%M%S")
     image_path = ASSET_DIR / f"mahabharata-reel-{stamp}.jpg"
     video_path = ASSET_DIR / f"mahabharata-reel-{stamp}.mp4"
-    render_reel(post, video_path)
+    render_reel(post, video_path, music_path=MUSIC_FILE)
 
     repo = os.environ["GITHUB_REPOSITORY"]
     branch = os.getenv("GITHUB_REF_NAME", "main")
@@ -64,12 +65,8 @@ def main():
         "English paraphrase inspired by the Mahabharata; not a verbatim translation.\n\n"
         "#Mahabharata #BhagavadGita #IndianWisdom #LifeLessons #DailyWisdom"
     )
-    configured_audio_id = os.getenv("MAHABHARATA_AUDIO_ID") or None
     media_id, track, track_count = publish_reel(
-        video_url,
-        caption,
-        search_query=None if configured_audio_id else "Mahabharat",
-        audio_id=configured_audio_id,
+        video_url, caption, embedded_audio=True
     )
     save_history({
         "date": date_key,
@@ -77,9 +74,7 @@ def main():
         "content_id": post["id"],
         "media_id": media_id,
         "media_type": "REEL",
-        "audio_id": track["audio_id"],
-        "audio_title": track.get("title"),
-        "audio_artist": track.get("display_artist"),
+        "audio_source": "assets/music/krishna-mahabharata-flute.mp3",
         "image": f"assets/published/{image_path.name}",
         "video": f"assets/published/{video_path.name}",
         "published_at": now.isoformat(),
@@ -89,9 +84,7 @@ def main():
         "published": True,
         "media_id": media_id,
         "quote": post["text"],
-        "audio_title": track.get("title"),
-        "audio_artist": track.get("display_artist"),
-        "matching_catalog_results": track_count,
+        "audio_source": "embedded MP3: assets/music/krishna-mahabharata-flute.mp3",
     }, indent=2))
 
 
