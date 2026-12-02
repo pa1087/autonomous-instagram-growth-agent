@@ -1,0 +1,98 @@
+[
+  {
+    "id": "gita-action",
+    "theme": "Action",
+    "text": "Focus on the work you can do today. Do not let worry about the result steal your effort.",
+    "attribution": "Inspired by Krishna's teaching to Arjuna in the Bhagavad Gita, 2.47.",
+    "series_label": "Inspired by the MAHABHARATA",
+    "footer_line": "English paraphrase • Not a verbatim translation"
+  },
+  {
+    "id": "gita-equanimity",
+    "theme": "Equanimity",
+    "text": "Meet success and failure with a steady mind. Your character is tested by how you respond to both.",
+    "attribution": "Inspired by the Bhagavad Gita, 2.48.",
+    "series_label": "Inspired by the MAHABHARATA",
+    "footer_line": "English paraphrase • Not a verbatim translation"
+  },
+  {
+    "id": "gita-self-mastery",
+    "theme": "Self-mastery",
+    "text": "The mind can become your greatest ally when you train it with patience and discipline.",
+    "attribution": "Inspired by Krishna's teaching on the disciplined mind in the Bhagavad Gita, 6.5–6.",
+    "series_label": "Inspired by the MAHABHARATA",
+    "footer_line": "English paraphrase • Not a verbatim translation"
+  },
+  {
+    "id": "gita-duty",
+    "theme": "Duty",
+    "text": "Choose the responsibility that is yours, and carry it with courage rather than escaping into someone else's path.",
+    "attribution": "Inspired by the Bhagavad Gita, 3.35.",
+    "series_label": "Inspired by the MAHABHARATA",
+    "footer_line": "English paraphrase • Not a verbatim translation"
+  },
+  {
+    "id": "gita-knowledge",
+    "theme": "Wisdom",
+    "text": "True understanding begins when pride makes room for questions, learning, and humility.",
+    "attribution": "Inspired by Krishna's guidance to Arjuna in the Bhagavad Gita, 4.34.",
+    "series_label": "Inspired by the MAHABHARATA",
+    "footer_line": "English paraphrase • Not a verbatim translation"
+  },
+  {
+    "id": "gita-anger",
+    "theme": "Self-control",
+    "text": "Pause before anger takes the steering wheel; one uncontrolled moment can cloud clear judgment.",
+    "attribution": "Inspired by the sequence described in the Bhagavad Gita, 2.62–63.",
+    "series_label": "Inspired by the MAHABHARATA",
+    "footer_line": "English paraphrase • Not a verbatim translation"
+  },
+  {
+    "id": "gita-compassion",
+    "theme": "Compassion",
+    "text": "Strength is not only the power to act; it is also the ability to remain compassionate when tested.",
+    "attribution": "Inspired by the qualities praised in the Bhagavad Gita, 12.13–14.",
+    "series_label": "Inspired by the MAHABHARATA",
+    "footer_line": "English paraphrase • Not a verbatim translation"
+  },
+  {
+    "id": "arjuna-doubt",
+    "theme": "Courage",
+    "text": "Doubt may visit even the capable. Courage begins when you face the question instead of turning away.",
+    "attribution": "Inspired by Arjuna's crisis at the start of the Bhagavad Gita.",
+    "series_label": "Inspired by the MAHABHARATA",
+    "footer_line": "English paraphrase • Not a verbatim translation"
+  },
+  {
+    "id": "yudhishthira-truth",
+    "theme": "Truth",
+    "text": "When choices become difficult, let truth and fairness guide you—not the convenience of the moment.",
+    "attribution": "Inspired by the dilemmas faced by Yudhishthira throughout the Mahabharata.",
+    "series_label": "Inspired by the MAHABHARATA",
+    "footer_line": "English paraphrase • Not a verbatim translation"
+  },
+  {
+    "id": "draupadi-dignity",
+    "theme": "Dignity",
+    "text": "Never mistake another person's silence for permission to take away their dignity.",
+    "attribution": "Inspired by Draupadi's disrobing episode in the Mahabharata.",
+    "series_label": "Inspired by the MAHABHARATA",
+    "footer_line": "English paraphrase • Not a verbatim translation"
+  },
+  {
+    "id": "karna-generosity",
+    "theme": "Generosity",
+    "text": "Give with an open heart, but remember that wisdom must guide generosity too.",
+    "attribution": "Inspired by Karna's generosity and difficult choices in the Mahabharata.",
+    "series_label": "Inspired by the MAHABHARATA",
+    "footer_line": "English paraphrase • Not a verbatim translation"
+  },
+  {
+    "id": "krishna-guidance",
+    "theme": "Guidance",
+    "text": "A wise guide does not take away your responsibility; they help you see your choices clearly.",
+    "attribution": "Inspired by Krishna's role as Arjuna's charioteer and guide.",
+    "series_label": "Inspired by the MAHABHARATA",
+    "footer_line": "English paraphrase • Not a verbatim translation"
+  }
+]
