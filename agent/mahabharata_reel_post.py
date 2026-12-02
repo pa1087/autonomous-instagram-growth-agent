@@ -64,8 +64,12 @@ def main():
         "English paraphrase inspired by the Mahabharata; not a verbatim translation.\n\n"
         "#Mahabharata #BhagavadGita #IndianWisdom #LifeLessons #DailyWisdom"
     )
+    configured_audio_id = os.getenv("MAHABHARATA_AUDIO_ID") or None
     media_id, track, track_count = publish_reel(
-        video_url, caption, search_query="Mahabharat"
+        video_url,
+        caption,
+        search_query=None if configured_audio_id else "Mahabharat",
+        audio_id=configured_audio_id,
     )
     save_history({
         "date": date_key,
