@@ -12,35 +12,42 @@ def _base():
     return f"https://graph.facebook.com/{version}"
 
 
-def find_trending_music(session=None):
+def find_trending_music(session=None, search_query=None):
     user_id = os.environ["IG_USER_ID"]
     token = os.environ["IG_ACCESS_TOKEN"]
     session = session or requests.Session()
-    response = session.get(
-        f"{_base()}/ig_audio",
-        params={"audio_type": "music", "user_id": user_id, "access_token": token},
-        timeout=45,
-    )
+    params = {"audio_type": "music", "user_id": user_id, "access_token": token}
+    if search_query:
+        params["search_query"] = search_query
+    response = session.get(f"{_base()}/ig_audio", params=params, timeout=45)
     response.raise_for_status()
     tracks = response.json().get("audio", [])
     if not tracks:
-        raise RuntimeError("Meta returned no eligible trending music for this account.")
-    # Prefer tracks with an ID and duration; the API catalogue is the licensed set
-    # Meta permits third-party publishing to use.
+        raise RuntimeError(f'Meta returned no eligible music for search "{search_query or "trending"}".')
     eligible = [
         track for track in tracks
         if track.get("audio_id") and int(track.get("duration_in_ms") or 0) >= 8000
     ]
+    if search_query:
+        needle = search_query.casefold().replace(" ", "")
+        eligible = [
+            track for track in eligible
+            if needle in str(track.get("title", "")).casefold().replace(" ", "")
+            or needle in str(track.get("display_artist", "")).casefold().replace(" ", "")
+        ]
     if not eligible:
-        raise RuntimeError("Meta returned trending tracks, but none had a usable audio ID and duration.")
-    return random.choice(eligible), tracks
+        raise RuntimeError(
+            f'No exact "{search_query}" match with a usable audio ID and duration. '
+            "Refusing to publish with unrelated music."
+        )
+    return eligible[0], tracks
 
 
-def publish_reel(video_url, caption):
+def publish_reel(video_url, caption, search_query=None):
     user_id = os.environ["IG_USER_ID"]
     token = os.environ["IG_ACCESS_TOKEN"]
     session = requests.Session()
-    track, tracks = find_trending_music(session)
+    track, tracks = find_trending_music(session, search_query=search_query)
     audio_config = {
         "audio_id": track["audio_id"],
         "audio_volume": 100,
