@@ -17,5 +17,16 @@
     "image": "assets/published/reel-20261201-202901.jpg",
     "video": "assets/published/reel-20261201-202901.mp4",
     "published_at": "2026-12-01T20:29:01.257375-05:00"
+  },
+  {
+    "date": "2026-12-01",
+    "slot": "mahabharata",
+    "content_id": "gita-compassion",
+    "media_id": "18115562105459679",
+    "media_type": "REEL",
+    "audio_source": "assets/music/krishna-mahabharata-flute.mp3",
+    "image": "assets/published/mahabharata-reel-20261201-214836.jpg",
+    "video": "assets/published/mahabharata-reel-20261201-214836.mp4",
+    "published_at": "2026-12-01T21:48:36.971694-05:00"
   }
 ]
