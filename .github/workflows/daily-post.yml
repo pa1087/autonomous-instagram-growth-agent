@@ -9,6 +9,10 @@ on:
       timezone: "America/New_York"
     - cron: "30 9 * * *"
       timezone: "America/New_York"
+  # Temporary safe trigger to verify the runner immediately; push only generates a preview.
+  push:
+    paths:
+      - .github/workflows/daily-post.yml
   workflow_dispatch:
     inputs:
       mode:
@@ -46,7 +50,7 @@ jobs:
       - name: Run tests
         run: python -m unittest discover -s tests -v
       - name: Generate preview
-        if: github.event_name == 'workflow_dispatch' && inputs.mode == 'preview'
+        if: (github.event_name == 'workflow_dispatch' && inputs.mode == 'preview') || github.event_name == 'push'
         run: python -m agent.daily_post --preview
       - name: Install FFmpeg for Reel publishing
         if: (github.event_name == 'workflow_dispatch' && (inputs.mode == 'reel_test' || inputs.mode == 'mahabharata_reel_test')) || (github.event_name == 'schedule' && github.event.schedule == '30 9 * * *')
