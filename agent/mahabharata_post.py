@@ -23,8 +23,8 @@ CONTENT_FILE = ROOT / "content" / "mahabharata.json"
 def caption_for(post):
     tags = "#Mahabharata #BhagavadGita #IndianWisdom #LifeLessons #DailyWisdom"
     return (
-        f'{post["text"]}\\n\\n{post["attribution"]}\\n\\n'
-        f'English paraphrase inspired by the epic; not a verbatim translation.\\n\\n{tags}'
+        f'{post["text"]}\n\n{post["attribution"]}\n\n'
+        f'English paraphrase inspired by the epic; not a verbatim translation.\n\n{tags}'
     )
 
 
