@@ -2,8 +2,9 @@ name: Temporary Schedule Diagnostic
 
 on:
   schedule:
-    - cron: "*/5 * * * *"
-      timezone: "America/New_York"
+    # Offset from minute zero to avoid the busiest scheduler boundary.
+    # UTC is used here deliberately to isolate timezone parsing from scheduling.
+    - cron: "2/5 * * * *"
   workflow_dispatch:
 
 permissions:
