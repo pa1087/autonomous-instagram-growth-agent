@@ -25,7 +25,7 @@ def render_reel_image(post, output_path):
     image = Image.new("RGB", (W, H), BG)
     draw = ImageDraw.Draw(image)
     draw.rounded_rectangle((48, 48, W-48, H-48), radius=24, outline=(210, 199, 178), width=3)
-    draw.text((100, 180), "A DAILY NOTE ON LIVING", font=_font(27), fill=ACCENT)
+    draw.text((100, 180), "MAHABHARATA • DAILY WISDOM" if post.get("series_label") else "A DAILY NOTE ON LIVING", font=_font(27), fill=ACCENT)
     draw.line((100, 240, W-100, 240), fill=(210, 199, 178), width=2)
     draw.text((100, 420), post.get("theme", "REFLECTION").upper(), font=_font(32, True), fill=MUTED)
 
@@ -53,7 +53,7 @@ def render_reel_image(post, output_path):
 
     draw.line((W//2-60, 1450, W//2+60, 1450), fill=ACCENT, width=3)
     draw.text((100, 1520), "A thought to carry into today", font=_font(28), fill=MUTED)
-    draw.text((100, 1590), "Original reflection", font=_font(22), fill=MUTED)
+    draw.text((100, 1590), "English paraphrase • Inspired by the epic" if post.get("series_label") else "Original reflection", font=_font(22), fill=MUTED)
     Path(output_path).parent.mkdir(parents=True, exist_ok=True)
     image.save(output_path, "JPEG", quality=94, optimize=True)
     return str(output_path)
