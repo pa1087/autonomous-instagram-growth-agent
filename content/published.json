@@ -47,5 +47,16 @@
     "image": "assets/published/mahabharata-reel-20261202-134024.jpg",
     "video": "assets/published/mahabharata-reel-20261202-134024.mp4",
     "published_at": "2026-12-02T13:40:24.218010-05:00"
+  },
+  {
+    "date": "2026-12-02",
+    "slot": "mahabharata",
+    "content_id": "gita-anger",
+    "media_id": "18125928382948265",
+    "media_type": "REEL",
+    "audio_source": "assets/music/krishna-mahabharata-flute.mp3",
+    "image": "assets/published/mahabharata-reel-20261202-142816.jpg",
+    "video": "assets/published/mahabharata-reel-20261202-142816.mp4",
+    "published_at": "2026-12-02T14:28:16.127756-05:00"
   }
 ]
