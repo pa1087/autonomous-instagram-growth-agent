@@ -38,9 +38,10 @@ def main():
         print(f"Outside posting hour: {now.isoformat()}; expected {HOUR:02d}:00–{HOUR+1:02d}:00 {TZ}")
         return
     date_key = now.date().isoformat()
+    slot = os.getenv("POSTING_SLOT", "ikigai")
     history = load_history()
-    if not args.force and any(item.get("date") == date_key for item in history):
-        print(f"Already published for {date_key}; skipping.")
+    if not args.force and any(item.get("date") == date_key and item.get("slot", "ikigai") == slot for item in history):
+        print(f"Already published {slot} slot for {date_key}; skipping.")
         return
     post = choose_post(history=history)
     filename = f"{date_key}-{post['id']}.jpg"
@@ -61,6 +62,7 @@ def main():
     media_id = publish_image(image_url, caption_for(post))
     save_history({
         "date": date_key,
+        "slot": slot,
         "content_id": post["id"],
         "media_id": media_id,
         "image": f"assets/published/{filename}",
