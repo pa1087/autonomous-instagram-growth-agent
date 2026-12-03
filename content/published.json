@@ -66,5 +66,16 @@
     "media_id": "18119512055327464",
     "image": "assets/published/2026-12-03-small-courage.jpg",
     "published_at": "2026-12-03T09:13:29.321663-05:00"
+  },
+  {
+    "date": "2026-12-03",
+    "slot": "mahabharata",
+    "content_id": "gita-balance",
+    "media_id": "17914924173573553",
+    "media_type": "REEL",
+    "audio_source": "assets/music/krishna-mahabharata-flute.mp3",
+    "image": "assets/published/mahabharata-reel-20261203-095348.jpg",
+    "video": "assets/published/mahabharata-reel-20261203-095348.mp4",
+    "published_at": "2026-12-03T09:53:48.816369-05:00"
   }
 ]
