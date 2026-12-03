@@ -1,6 +1,8 @@
 name: Temporary Schedule Diagnostic
 
 on:
+  push:
+    branches: [main]
   schedule:
     # Five-minute heartbeat, offset from the top of the hour.
     - cron: "3/5 * * * *"
@@ -17,7 +19,7 @@ jobs:
   log-scheduled-event:
     runs-on: ubuntu-latest
     steps:
-      - name: Log scheduler event
+      - name: Log scheduled event
         run: |
           echo "SCHEDULE_DIAGNOSTIC"
           echo "event_name=${{ github.event_name }}"
