@@ -1,8 +1,7 @@
-name: Temporary Schedule Diagnostic
+name: Develop Schedule Diagnostic
 
 on:
   schedule:
-    # Runs every five minutes.
     - cron: "*/5 * * * *"
   workflow_dispatch:
 
@@ -10,7 +9,7 @@ permissions:
   contents: read
 
 concurrency:
-  group: temporary-schedule-diagnostic
+  group: develop-schedule-diagnostic
   cancel-in-progress: true
 
 jobs:
@@ -19,11 +18,11 @@ jobs:
     steps:
       - name: Log scheduled event
         run: |
-          echo "SCHEDULE_DIAGNOSTIC"
+          echo "DEVELOP_SCHEDULE_DIAGNOSTIC"
           echo "event_name=${{ github.event_name }}"
           echo "event_schedule=${{ github.event.schedule }}"
+          echo "ref=${{ github.ref }}"
           echo "run_id=${{ github.run_id }}"
           echo "run_number=${{ github.run_number }}"
           echo "utc_time=$(date -u +'%Y-%m-%dT%H:%M:%SZ')"
           echo "eastern_time=$(TZ=America/New_York date +'%Y-%m-%dT%H:%M:%S%:z')"
-
