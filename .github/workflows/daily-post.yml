@@ -101,4 +101,8 @@ jobs:
           POSTING_HOUR: "8"
           POSTING_SLOT: ikigai
         run: |
-          python -m agent.daily_post
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+            python -m agent.daily_post --force
+          else
+            python -m agent.daily_post
+          fi
