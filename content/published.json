@@ -58,5 +58,13 @@
     "image": "assets/published/mahabharata-reel-20261202-142816.jpg",
     "video": "assets/published/mahabharata-reel-20261202-142816.mp4",
     "published_at": "2026-12-02T14:28:16.127756-05:00"
+  },
+  {
+    "date": "2026-12-03",
+    "slot": "ikigai",
+    "content_id": "small-courage",
+    "media_id": "18119512055327464",
+    "image": "assets/published/2026-12-03-small-courage.jpg",
+    "published_at": "2026-12-03T09:13:29.321663-05:00"
   }
 ]
