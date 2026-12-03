@@ -1,8 +1,6 @@
 name: Temporary Schedule Diagnostic
 
 on:
-  push:
-    branches: [main]
   schedule:
     # Five-minute heartbeat, offset from the top of the hour.
     - cron: "3/5 * * * *"
