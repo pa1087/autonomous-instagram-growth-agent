@@ -2,9 +2,8 @@ name: Temporary Schedule Diagnostic
 
 on:
   schedule:
-    # Offset from minute zero to avoid the busiest scheduler boundary.
-    # UTC is used here deliberately to isolate timezone parsing from scheduling.
-    - cron: "2/5 * * * *"
+    # Five-minute heartbeat, offset from the top of the hour.
+    - cron: "3/5 * * * *"
   workflow_dispatch:
 
 permissions:
