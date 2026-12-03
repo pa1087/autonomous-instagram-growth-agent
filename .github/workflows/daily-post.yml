@@ -1,8 +1,6 @@
 name: Daily Instagram Post
 
 on:
-  push:
-    branches: [main]
   # GitHub timezone-aware schedules follow Eastern time automatically across DST.
   # Ikigai – 8:45 AM America/New_York.
   # Mahabharata Reel – 9:30 AM America/New_York.
