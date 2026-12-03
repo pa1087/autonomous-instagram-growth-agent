@@ -2,8 +2,8 @@ name: Temporary Schedule Diagnostic
 
 on:
   schedule:
-    # Five-minute heartbeat, offset from the top of the hour.
-    - cron: "3/5 * * * *"
+    # Runs every five minutes.
+    - cron: "*/5 * * * *"
   workflow_dispatch:
 
 permissions:
@@ -26,3 +26,4 @@ jobs:
           echo "run_number=${{ github.run_number }}"
           echo "utc_time=$(date -u +'%Y-%m-%dT%H:%M:%SZ')"
           echo "eastern_time=$(TZ=America/New_York date +'%Y-%m-%dT%H:%M:%S%:z')"
+
