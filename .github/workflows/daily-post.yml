@@ -2,12 +2,12 @@ name: Daily Instagram Post
 
 on:
   # GitHub timezone-aware schedules follow Eastern time automatically across DST.
-  # Ikigai – 8:45 AM America/New_York.
+  # Ikigai – 9:00 AM America/New_York.
   # Mahabharata Reel – 9:30 AM America/New_York.
   schedule:
-    - cron: "45 8 1-31 * *"
+    - cron: "0 9 * * *"
       timezone: "America/New_York"
-    - cron: "30 9 1-31 * *"
+    - cron: "30 9 * * *"
       timezone: "America/New_York"
   repository_dispatch:
     types:
@@ -49,11 +49,18 @@ jobs:
         run: python -m pip install -r requirements.txt
       - name: Run tests
         run: python -m unittest discover -s tests -v
+      - name: Log schedule event
+        if: github.event_name == 'schedule'
+        run: |
+          echo "event_schedule=${{ github.event.schedule }}"
+          echo "ref=${{ github.ref }}"
+          echo "utc_time=$(date -u +'%Y-%m-%dT%H:%M:%SZ')"
+          echo "eastern_time=$(TZ=America/New_York date +'%Y-%m-%dT%H:%M:%S%:z')"
       - name: Generate preview
         if: github.event_name == 'workflow_dispatch' && inputs.mode == 'preview'
         run: python -m agent.daily_post --preview
       - name: Install FFmpeg for Reel publishing
-        if: (github.event_name == 'workflow_dispatch' && (inputs.mode == 'reel_test' || inputs.mode == 'mahabharata_reel_test')) || (github.event_name == 'schedule' && github.event.schedule == '30 9 1-31 * *') || (github.event_name == 'repository_dispatch' && github.event.action == 'instagram_mahabharata_reel')
+        if: (github.event_name == 'workflow_dispatch' && (inputs.mode == 'reel_test' || inputs.mode == 'mahabharata_reel_test')) || (github.event_name == 'schedule' && github.event.schedule == '30 9 * * *') || (github.event_name == 'repository_dispatch' && github.event.action == 'instagram_mahabharata_reel')
         run: |
           sudo apt-get update
           sudo apt-get install -y ffmpeg
@@ -88,9 +95,14 @@ jobs:
           GITHUB_REPOSITORY: ${{ github.repository }}
           GITHUB_REF_NAME: ${{ github.ref_name }}
           POSTING_TIMEZONE: America/New_York
-        run: python -m agent.mahabharata_reel_post
+        run: |
+          if [ "${{ github.event_name }}" = "schedule" ]; then
+            python -m agent.mahabharata_reel_post --scheduled
+          else
+            python -m agent.mahabharata_reel_post
+          fi
       - name: Publish daily post
-        if: (github.event_name == 'schedule' && github.event.schedule == '45 8 1-31 * *') || (github.event_name == 'workflow_dispatch' && inputs.mode == 'publish') || (github.event_name == 'repository_dispatch' && github.event.action == 'instagram_ikigai_post')
+        if: (github.event_name == 'schedule' && github.event.schedule == '0 9 * * *') || (github.event_name == 'workflow_dispatch' && inputs.mode == 'publish') || (github.event_name == 'repository_dispatch' && github.event.action == 'instagram_ikigai_post')
         env:
           IG_USER_ID: ${{ secrets.IG_USER_ID }}
           IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
@@ -98,11 +110,13 @@ jobs:
           GITHUB_REPOSITORY: ${{ github.repository }}
           GITHUB_REF_NAME: ${{ github.ref_name }}
           POSTING_TIMEZONE: America/New_York
-          POSTING_HOUR: "8"
+          POSTING_HOUR: "9"
           POSTING_SLOT: ikigai
         run: |
           if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
             python -m agent.daily_post --force
+          elif [ "${{ github.event_name }}" = "schedule" ]; then
+            python -m agent.daily_post --scheduled
           else
             python -m agent.daily_post
           fi
