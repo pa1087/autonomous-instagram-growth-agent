@@ -5,7 +5,7 @@ A free-first, GitHub Actions-powered Instagram publishing project. The first con
 ## Current implementation
 
 - Instagram-only authentication using **Business Login for Instagram**; no Facebook account or Facebook Page is required for this API flow.
-- Daily GitHub Actions schedule targeting 8:15 AM Eastern (two UTC cron triggers account for daylight saving time).
+- Daily Ikigai post at 9:00 AM and Mahabharata Reel at 9:30 AM America/New_York, using GitHub's IANA timezone-aware cron schedules.
 - A Python runner verifies the local Eastern Time window and prevents duplicate posts on the same date.
 - A curated library of 35 original reflections.
 - Pillow renders 1080×1350 JPEG quote cards.
@@ -45,7 +45,10 @@ Official documentation:
 
 ## Schedule and free-tier notes
 
-- Schedule target: 8:15 AM America/New_York.
+- Ikigai post: 9:00 AM America/New_York.
+- Mahabharata Reel: 9:30 AM America/New_York.
+- Each schedule uses the `America/New_York` timezone, so it follows daylight saving time.
+- Scheduled runs tolerate up to 120 minutes of GitHub queue delay and skip events that arrive before or too long after their intended slot.
 - GitHub Actions scheduled jobs are best-effort and can be delayed; exact-minute publishing is not guaranteed.
 - The project uses free/open-source Python packages and GitHub Actions within the repository's included usage limits. It does not call a paid AI API.
 - The generated image is stored in the public repository so Instagram can fetch it. Do not place private content in this public repository.
@@ -62,7 +65,7 @@ python -m agent.daily_post --preview
 
 ## What this version does not automate
 
-This first version only generates and publishes the daily image post. It does not automatically send cold DMs, follow/unfollow accounts, post comments, negotiate sponsorships, or guarantee follower growth. Those activities have platform restrictions and require separate supported integrations and careful safeguards.
+The agent generates and publishes the daily Ikigai image post and a separate Mahabharata Reel with embedded background music. It does not automatically send cold DMs, follow/unfollow accounts, post comments, negotiate sponsorships, or guarantee follower growth. Those activities have platform restrictions and require separate supported integrations and careful safeguards.
 
 ## Secrets
 
