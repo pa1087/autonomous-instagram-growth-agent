@@ -10,6 +10,7 @@ from zoneinfo import ZoneInfo
 from .content_engine import choose_post, load_content, load_history, save_history
 from .reel_generator import render_reel
 from .reel_publisher import publish_reel
+from .scheduling import within_schedule_grace
 
 ROOT = Path(__file__).resolve().parents[1]
 TZ = os.getenv("POSTING_TIMEZONE", "America/New_York")
@@ -30,6 +31,7 @@ def commit_and_push(paths, message):
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--force", action="store_true")
+    parser.add_argument("--scheduled", action="store_true", help="Allow a delayed GitHub schedule run within its grace window.")
     args = parser.parse_args()
     if not os.getenv("GITHUB_REPOSITORY"):
         raise RuntimeError("GITHUB_REPOSITORY is required.")
@@ -37,9 +39,14 @@ def main():
         raise RuntimeError("Missing Instagram GitHub Actions secrets.")
 
     now = datetime.now(ZoneInfo(TZ))
-    if not args.force and now.hour != 9:
-        print(f"Outside 9:30 AM Eastern posting hour ({now.isoformat()}); skipping this DST-alternate cron.")
-        return
+    if not args.force:
+        if args.scheduled:
+            if not within_schedule_grace(now, 9, 30):
+                print(f"Outside scheduled Mahabharata window: {now.isoformat()}; expected 09:30 with a 120-minute grace period ({TZ}).")
+                return
+        elif now.hour != 9:
+            print(f"Outside 9:30 AM Eastern posting hour ({now.isoformat()}); skipping.")
+            return
     date_key = now.date().isoformat()
     history = load_history()
     if not args.force and any(
