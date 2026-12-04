@@ -9,10 +9,11 @@ A free-first, GitHub Actions-powered Instagram publishing project. The first con
 - A Python runner verifies the local Eastern Time window and prevents duplicate posts on the same date.
 - A curated library of 35 original reflections.
 - Pillow renders 1080×1350 JPEG quote cards.
-- The generated JPEG is committed to this public repository before Instagram fetches its public raw URL.
-- Publishing uses Instagram's media-container and `media_publish` endpoints on `graph.instagram.com`.
+- Generated JPEG and MP4 assets are committed to this public repository before Instagram fetches their public raw URLs.
+- Publishing uses Instagram's media-container and `media_publish` endpoints on Meta's `graph.facebook.com` Graph API host for Instagram Unified Login.
 - Published media IDs and dates are recorded in `content/published.json`.
 - Manual workflow dispatch supports a safe `preview` mode and a `publish` mode.
+- Unit tests run automatically on pushes to `main`.
 
 ## Instagram account and Meta app setup
 
