@@ -24,7 +24,17 @@ def commit_and_push(paths, message):
     subprocess.run(["git", "config", "user.email", "actions@users.noreply.github.com"], cwd=ROOT, check=True)
     subprocess.run(["git", "add", *[str(Path(p).relative_to(ROOT)) for p in paths]], cwd=ROOT, check=True)
     subprocess.run(["git", "commit", "-m", message], cwd=ROOT, check=True)
-    subprocess.run(["git", "push"], cwd=ROOT, check=True)
+    # Rebase if another workflow or maintainer updates main before this push.
+    for attempt in range(3):
+        push = subprocess.run(["git", "push"], cwd=ROOT, capture_output=True, text=True)
+        if push.returncode == 0:
+            return
+        subprocess.run(["git", "fetch", "origin", "main"], cwd=ROOT, check=True)
+        rebase = subprocess.run(["git", "rebase", "origin/main"], cwd=ROOT, capture_output=True, text=True)
+        if rebase.returncode != 0:
+            subprocess.run(["git", "rebase", "--abort"], cwd=ROOT, check=False)
+            raise RuntimeError("Could not rebase " + message + ": " + rebase.stderr)
+    raise RuntimeError("Could not push " + message + " after 3 attempts: " + push.stderr)
 
 
 def main():
@@ -65,6 +75,7 @@ def main():
     media_id, track, track_count = publish_reel(
         video_url, caption, embedded_audio=True
     )
+    print(f"INSTAGRAM_PUBLISH_CONFIRMED media_id={media_id}", flush=True)
     save_history({
         "date": date_key,
         "slot": SLOT,
