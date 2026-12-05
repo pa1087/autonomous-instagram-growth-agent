@@ -10,7 +10,6 @@ from zoneinfo import ZoneInfo
 from .content_engine import choose_post, load_history, save_history
 from .image_generator import render
 from .instagram_publisher import publish_image
-from .scheduling import within_schedule_grace
 
 ROOT = Path(__file__).resolve().parents[1]
 TZ = os.getenv("POSTING_TIMEZONE", "America/New_York")
@@ -33,16 +32,8 @@ def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--preview", action="store_true")
     parser.add_argument("--force", action="store_true")
-    parser.add_argument("--scheduled", action="store_true", help="Allow a delayed GitHub schedule run within its grace window.")
     args = parser.parse_args()
     now = datetime.now(ZoneInfo(TZ))
-    if not args.force and not args.preview:
-        if args.scheduled:
-            if not within_schedule_grace(now, HOUR, 0):
-                raise RuntimeError(f"Scheduled Ikigai run arrived outside its allowed window: {now.isoformat()}; expected {HOUR:02d}:00–{HOUR+2:02d}:00 {TZ}. Failing visibly instead of silently skipping.")
-        elif now.hour != HOUR:
-            print(f"Outside posting hour: {now.isoformat()}; expected {HOUR:02d}:00–{HOUR+1:02d}:00 {TZ}")
-            return
     date_key = now.date().isoformat()
     slot = os.getenv("POSTING_SLOT", "ikigai")
     history = load_history()
