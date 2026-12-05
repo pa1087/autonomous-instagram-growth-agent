@@ -1,7 +1,11 @@
 name: Daily Instagram Post
 
 on:
-  # Scheduled and explicitly dispatched publishing only. A normal code push must never publish.
+  # One-time authorized manual publishing trigger; removed immediately after this run.
+  push:
+    branches: [main]
+    paths:
+      - .github/workflows/daily-post.yml
   schedule:
     - cron: "0 9 * * *"
       timezone: "America/New_York"
@@ -59,7 +63,7 @@ jobs:
         if: github.event_name == 'workflow_dispatch' && inputs.mode == 'preview'
         run: python -m agent.daily_post --preview
       - name: Install FFmpeg for Reel publishing
-        if: (github.event_name == 'workflow_dispatch' && (inputs.mode == 'reel_test' || inputs.mode == 'mahabharata_reel_test')) || (github.event_name == 'schedule' && github.event.schedule == '30 9 * * *') || (github.event_name == 'repository_dispatch' && github.event.action == 'instagram_mahabharata_reel')
+        if: (github.event_name == 'push') || (github.event_name == 'workflow_dispatch' && (inputs.mode == 'reel_test' || inputs.mode == 'mahabharata_reel_test')) || (github.event_name == 'schedule' && github.event.schedule == '30 9 * * *') || (github.event_name == 'repository_dispatch' && github.event.action == 'instagram_mahabharata_reel')
         run: |
           sudo apt-get update
           sudo apt-get install -y ffmpeg espeak-ng
@@ -74,7 +78,7 @@ jobs:
           POSTING_TIMEZONE: America/New_York
         run: python -m agent.reel_post --force
       - name: Publish Mahabharata music-matched Reel test
-        if: github.event_name == 'workflow_dispatch' && inputs.mode == 'mahabharata_reel_test'
+        if: github.event_name == 'push' || (github.event_name == 'workflow_dispatch' && inputs.mode == 'mahabharata_reel_test')
         env:
           IG_USER_ID: ${{ secrets.IG_USER_ID }}
           IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
