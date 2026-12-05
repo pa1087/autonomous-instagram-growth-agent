@@ -1,17 +1,12 @@
 name: Daily Instagram Post
 
 on:
-  # GitHub timezone-aware schedules follow Eastern time automatically across DST.
-  # Ikigai – 9:00 AM America/New_York.
-  # Mahabharata Reel – 9:30 AM America/New_York.
+  # Scheduled and explicitly dispatched publishing only. A normal code push must never publish.
   schedule:
     - cron: "0 9 * * *"
       timezone: "America/New_York"
     - cron: "30 9 * * *"
       timezone: "America/New_York"
-  push:
-    branches:
-      - main
   repository_dispatch:
     types:
       - instagram_ikigai_post
@@ -64,7 +59,7 @@ jobs:
         if: github.event_name == 'workflow_dispatch' && inputs.mode == 'preview'
         run: python -m agent.daily_post --preview
       - name: Install FFmpeg for Reel publishing
-        if: (github.event_name == 'workflow_dispatch' && (inputs.mode == 'reel_test' || inputs.mode == 'mahabharata_reel_test')) || (github.event_name == 'schedule' && github.event.schedule == '30 9 * * *') || (github.event_name == 'push') || (github.event_name == 'repository_dispatch' && github.event.action == 'instagram_mahabharata_reel')
+        if: (github.event_name == 'workflow_dispatch' && (inputs.mode == 'reel_test' || inputs.mode == 'mahabharata_reel_test')) || (github.event_name == 'schedule' && github.event.schedule == '30 9 * * *') || (github.event_name == 'repository_dispatch' && github.event.action == 'instagram_mahabharata_reel')
         run: |
           sudo apt-get update
           sudo apt-get install -y ffmpeg
@@ -90,7 +85,7 @@ jobs:
           POSTING_TIMEZONE: America/New_York
         run: python -m agent.mahabharata_reel_post --force
       - name: Publish scheduled Mahabharata Reel
-        if: (github.event_name == 'schedule' && github.event.schedule == '30 9 * * *') || (github.event_name == 'push') || (github.event_name == 'repository_dispatch' && github.event.action == 'instagram_mahabharata_reel')
+        if: (github.event_name == 'schedule' && github.event.schedule == '30 9 * * *') || (github.event_name == 'repository_dispatch' && github.event.action == 'instagram_mahabharata_reel')
         env:
           IG_USER_ID: ${{ secrets.IG_USER_ID }}
           IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
@@ -101,7 +96,7 @@ jobs:
           POSTING_TIMEZONE: America/New_York
         run: python -m agent.mahabharata_reel_post
       - name: Publish daily post
-        if: (github.event_name == 'schedule' && github.event.schedule == '0 9 * * *') || (github.event_name == 'workflow_dispatch' && inputs.mode == 'publish') || (github.event_name == 'push') || (github.event_name == 'repository_dispatch' && github.event.action == 'instagram_ikigai_post')
+        if: (github.event_name == 'schedule' && github.event.schedule == '0 9 * * *') || (github.event_name == 'workflow_dispatch' && inputs.mode == 'publish') || (github.event_name == 'repository_dispatch' && github.event.action == 'instagram_ikigai_post')
         env:
           IG_USER_ID: ${{ secrets.IG_USER_ID }}
           IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
