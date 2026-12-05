@@ -39,8 +39,7 @@ def main():
     if not args.force and not args.preview:
         if args.scheduled:
             if not within_schedule_grace(now, HOUR, 0):
-                print(f"Outside scheduled Ikigai window: {now.isoformat()}; expected {HOUR:02d}:00 with a 120-minute grace period ({TZ}).")
-                return
+                raise RuntimeError(f"Scheduled Ikigai run arrived outside its allowed window: {now.isoformat()}; expected {HOUR:02d}:00–{HOUR+2:02d}:00 {TZ}. Failing visibly instead of silently skipping.")
         elif now.hour != HOUR:
             print(f"Outside posting hour: {now.isoformat()}; expected {HOUR:02d}:00–{HOUR+1:02d}:00 {TZ}")
             return
