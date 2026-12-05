@@ -108,5 +108,13 @@
     "video": "assets/published/mahabharata-reel-20261204-221844.mp4",
     "publish_status": "Instagram accepted the Reel in workflow run 47472499249; the media ID was not persisted because the subsequent Git push was rejected by a concurrent main-branch update.",
     "published_at": null
+  },
+  {
+    "date": "2026-12-05",
+    "slot": "ikigai",
+    "content_id": "consistency",
+    "media_id": "18085141658375628",
+    "image": "assets/published/2026-12-05-consistency.jpg",
+    "published_at": "2026-12-05T16:43:35.112147-05:00"
   }
 ]
