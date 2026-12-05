@@ -10,6 +10,8 @@ A free-first, GitHub Actions-powered Instagram publishing project. The first con
 - A curated library of 35 original reflections.
 - Pillow renders 1080×1350 JPEG quote cards.
 - Generated JPEG and MP4 assets are committed to this public repository before Instagram fetches their public raw URLs.
+- Mahabharata Reels use eSpeak NG for two distinct offline character voices (Arjuna asks; Krishna responds), mixed with the existing flute track by FFmpeg. The voices are synthetic system speech, not realistic voice cloning or AI character animation.
+- The Reel renderer creates a 15-second 9:16 video with a slow camera push-in; the visual remains a designed quote card rather than generated cinematic character footage.
 - Publishing uses Instagram's media-container and `media_publish` endpoints on Meta's `graph.facebook.com` Graph API host for Instagram Unified Login.
 - Published media IDs and dates are recorded in `content/published.json`.
 - Manual workflow dispatch supports a safe `preview` mode and a `publish` mode.
@@ -67,7 +69,7 @@ Official documentation:
 - Each schedule uses the `America/New_York` timezone, so it follows daylight saving time.
 - Scheduled runs tolerate up to 120 minutes of GitHub queue delay and skip events that arrive before or too long after their intended slot.
 - GitHub Actions scheduled jobs are best-effort and can be delayed; exact-minute publishing is not guaranteed.
-- The project uses free/open-source Python packages and GitHub Actions within the repository's included usage limits. It does not call a paid AI API.
+- The project uses free/open-source Python packages, FFmpeg and eSpeak NG on GitHub Actions runners within the repository's included usage limits. It does not call paid AI APIs, paid TTS services, paid hosting or paid video-generation services.
 - Generated media is stored in the public repository so Instagram can fetch it. Do not place private content in this public repository.
 - GitHub Actions minutes/storage and Meta API availability are subject to their respective free-tier terms and limits.
 - Instagram long-lived access tokens expire after 60 days unless refreshed. Refresh the token before expiry and replace the `IG_ACCESS_TOKEN` repository secret with the refreshed value.
