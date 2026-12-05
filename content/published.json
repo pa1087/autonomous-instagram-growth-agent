@@ -85,5 +85,16 @@
     "media_id": "18149791333567233",
     "image": "assets/published/2026-12-04-listen-before-answering.jpg",
     "published_at": "2026-12-04T19:22:52.184869-05:00"
+  },
+  {
+    "date": "2026-12-04",
+    "slot": "mahabharata",
+    "content_id": "abhimanyu-courage",
+    "media_id": "18139216546740312",
+    "media_type": "REEL",
+    "audio_source": "assets/music/krishna-mahabharata-flute.mp3",
+    "image": "assets/published/mahabharata-reel-20261204-192627.jpg",
+    "video": "assets/published/mahabharata-reel-20261204-192627.mp4",
+    "published_at": "2026-12-04T19:26:27.374917-05:00"
   }
 ]
