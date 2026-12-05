@@ -116,5 +116,16 @@
     "media_id": "18085141658375628",
     "image": "assets/published/2026-12-05-consistency.jpg",
     "published_at": "2026-12-05T16:43:35.112147-05:00"
+  },
+  {
+    "date": "2026-12-05",
+    "slot": "mahabharata",
+    "content_id": "gita-surrender",
+    "media_id": "18124036924760666",
+    "media_type": "REEL",
+    "audio_source": "assets/music/krishna-mahabharata-flute.mp3",
+    "image": "assets/published/mahabharata-reel-20261205-165904.jpg",
+    "video": "assets/published/mahabharata-reel-20261205-165904.mp4",
+    "published_at": "2026-12-05T16:59:04.820353-05:00"
   }
 ]
