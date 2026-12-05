@@ -42,8 +42,7 @@ def main():
     if not args.force:
         if args.scheduled:
             if not within_schedule_grace(now, 9, 30):
-                print(f"Outside scheduled Mahabharata window: {now.isoformat()}; expected 09:30 with a 120-minute grace period ({TZ}).")
-                return
+                raise RuntimeError(f"Scheduled Mahabharata run arrived outside its allowed window: {now.isoformat()}; expected 09:30–11:30 {TZ}. Failing visibly instead of silently skipping.")
         elif now.hour != 9:
             print(f"Outside 9:30 AM Eastern posting hour ({now.isoformat()}); skipping.")
             return
