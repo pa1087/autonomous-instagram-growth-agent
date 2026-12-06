@@ -135,5 +135,16 @@
     "media_id": "18009796019793602",
     "image": "assets/published/2026-12-06-make-space-for-joy.jpg",
     "published_at": "2026-12-06T16:37:43.089529-05:00"
+  },
+  {
+    "date": "2026-12-06",
+    "slot": "mahabharata",
+    "content_id": "gita-many-paths",
+    "media_id": "18022003913745882",
+    "media_type": "REEL",
+    "audio_source": "assets/music/krishna-mahabharata-flute.mp3",
+    "image": "assets/published/mahabharata-reel-20261206-170202.jpg",
+    "video": "assets/published/mahabharata-reel-20261206-170202.mp4",
+    "published_at": "2026-12-06T17:02:02.376992-05:00"
   }
 ]
