@@ -146,5 +146,13 @@
     "image": "assets/published/mahabharata-reel-20261206-170202.jpg",
     "video": "assets/published/mahabharata-reel-20261206-170202.mp4",
     "published_at": "2026-12-06T17:02:02.376992-05:00"
+  },
+  {
+    "date": "2026-12-07",
+    "slot": "ikigai",
+    "content_id": "enough-for-today",
+    "media_id": "18033880826871462",
+    "image": "assets/published/2026-12-07-enough-for-today.jpg",
+    "published_at": "2026-12-07T22:20:53.212357-05:00"
   }
 ]
