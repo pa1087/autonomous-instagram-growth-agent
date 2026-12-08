@@ -1,9 +1,7 @@
-"""Create a vertical quote Reel with a subtle camera push-in and dialogue."""
+"""Create a simple vertical quote Reel video with a subtle camera push-in."""
 import subprocess
 from pathlib import Path
 from PIL import Image, ImageDraw, ImageFont
-
-from .dialogue_audio import render_dialogue
 
 W, H = 1080, 1920
 BG = (245, 239, 226)
@@ -62,35 +60,32 @@ def render_reel_image(post, output_path):
 
 
 def render_reel(post, output_path, music_path=None):
-    """Render a 15-second 9:16 Reel with two offline voices and optional flute."""
     output_path = Path(output_path)
     still_path = output_path.with_suffix(".jpg")
-    dialogue_path = output_path.with_name(output_path.stem + "-dialogue.wav")
     render_reel_image(post, still_path)
-    render_dialogue(post, dialogue_path)
-
-    duration = 15
-    vf = "scale=1200:2133,zoompan=z='min(zoom+0.00022,1.04)':d=360:s=1080x1920:fps=24,format=yuv420p"
-    command = ["ffmpeg", "-y", "-loop", "1", "-i", str(still_path)]
+    # Eight-second 9:16 MP4; slow zoom keeps the quote visually alive.
+    vf = "scale=1200:2133,zoompan=z='min(zoom+0.00035,1.04)':d=192:s=1080x1920:fps=24,format=yuv420p"
+    command = [
+        "ffmpeg", "-y", "-loop", "1", "-i", str(still_path),
+    ]
     if music_path:
         music_path = Path(music_path)
         if not music_path.is_file():
             raise FileNotFoundError(f"Configured Reel music file not found: {music_path}")
-        command += ["-i", str(music_path), "-i", str(dialogue_path)]
+        command += ["-i", str(music_path)]
         command += [
-            "-filter_complex",
-            "[1:a]volume=0.18[bg];[2:a]volume=1.0[voice];"
-            "[bg][voice]amix=inputs=2:duration=longest:dropout_transition=2,"
-            "afade=t=in:st=0:d=0.5,afade=t=out:st=14:d=1[aout]",
-            "-map", "0:v:0", "-map", "[aout]",
+            "-map", "0:v:0", "-map", "1:a:0",
+            "-vf", vf, "-t", "8", "-r", "24",
+            "-c:v", "libx264", "-preset", "medium", "-crf", "21",
+            "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "192k",
+            "-af", "afade=t=in:st=0:d=0.6,afade=t=out:st=7:d=1",
+            "-shortest", "-movflags", "+faststart", str(output_path),
         ]
     else:
-        command += ["-i", str(dialogue_path), "-map", "0:v:0", "-map", "1:a:0"]
-    command += [
-        "-vf", vf, "-t", str(duration), "-r", "24",
-        "-c:v", "libx264", "-preset", "medium", "-crf", "21",
-        "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "192k",
-        "-movflags", "+faststart", str(output_path),
-    ]
+        command += [
+            "-vf", vf, "-t", "8", "-r", "24",
+            "-c:v", "libx264", "-preset", "medium", "-crf", "21",
+            "-pix_fmt", "yuv420p", "-movflags", "+faststart", str(output_path),
+        ]
     subprocess.run(command, check=True, capture_output=True, text=True)
     return str(output_path), str(still_path)
