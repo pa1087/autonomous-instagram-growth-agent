@@ -173,5 +173,16 @@
     "media_id": "18113442923107902",
     "image": "assets/published/2026-12-08-create-not-compete.jpg",
     "published_at": "2026-12-08T19:32:42.750572-05:00"
+  },
+  {
+    "date": "2026-12-08",
+    "slot": "mahabharata",
+    "content_id": "krishna-strategy",
+    "media_id": "18100307633142893",
+    "media_type": "REEL",
+    "audio_source": "assets/music/krishna-mahabharata-flute.mp3",
+    "image": "assets/published/mahabharata-reel-20261208-195552.jpg",
+    "video": "assets/published/mahabharata-reel-20261208-195552.mp4",
+    "published_at": "2026-12-08T19:55:52.220459-05:00"
   }
 ]
