@@ -184,5 +184,13 @@
     "image": "assets/published/mahabharata-reel-20261208-195552.jpg",
     "video": "assets/published/mahabharata-reel-20261208-195552.mp4",
     "published_at": "2026-12-08T19:55:52.220459-05:00"
+  },
+  {
+    "date": "2026-12-09",
+    "slot": "ikigai",
+    "content_id": "daily-purpose",
+    "media_id": "18059296649810181",
+    "image": "assets/published/2026-12-09-daily-purpose.jpg",
+    "published_at": "2026-12-09T23:54:07.314922-05:00"
   }
 ]
