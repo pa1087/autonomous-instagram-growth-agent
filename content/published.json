@@ -192,5 +192,16 @@
     "media_id": "18059296649810181",
     "image": "assets/published/2026-12-09-daily-purpose.jpg",
     "published_at": "2026-12-09T23:54:07.314922-05:00"
+  },
+  {
+    "date": "2026-12-10",
+    "slot": "mahabharata",
+    "content_id": "gita-purposeful-work",
+    "media_id": "17915677461657469",
+    "media_type": "REEL",
+    "audio_source": "assets/music/krishna-mahabharata-flute.mp3",
+    "image": "assets/published/mahabharata-reel-20261210-001253.jpg",
+    "video": "assets/published/mahabharata-reel-20261210-001253.mp4",
+    "published_at": "2026-12-10T00:12:53.425090-05:00"
   }
 ]
