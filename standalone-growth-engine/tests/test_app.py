@@ -115,3 +115,26 @@ def test_scheduler_leaves_due_posts_untouched_in_dry_run(client):
     process_due_posts()
 
     assert store.get_post(post_id)["status"] == "scheduled"
+
+
+def test_manual_publish_is_blocked_in_dry_run(client):
+    response = client.post(
+        "/api/agents/run",
+        json=sample_payload(),
+        headers={"X-Admin-Key": "test-secret"},
+    )
+    post_id = response.json()["id"]
+
+    publish = client.post(
+        f"/api/posts/{post_id}/publish-now",
+        headers={"X-Admin-Key": "test-secret"},
+    )
+
+    assert publish.status_code == 403
+    assert store.get_post(post_id)["status"] == "draft"
+
+
+def test_dashboard_form_has_native_post_fallback(client):
+    html = client.get("/").text
+    assert 'method="post" action="/api/agents/run-form"' in html
+    assert "if (window.submitDraft)" in html
