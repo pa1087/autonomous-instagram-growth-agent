@@ -2,13 +2,13 @@ import os
 from contextlib import asynccontextmanager
 from datetime import datetime, timezone
 from dotenv import load_dotenv
+load_dotenv()
 from fastapi import FastAPI, HTTPException
 from fastapi.responses import HTMLResponse
 from pydantic import BaseModel, Field, HttpUrl
 from . import store
 from .agents import GrowthOrchestrator
 from .scheduler import start_scheduler, stop_scheduler
-load_dotenv()
 @asynccontextmanager
 async def lifespan(app):
     store.init_db(); start_scheduler(); yield; stop_scheduler()
