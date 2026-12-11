@@ -22,6 +22,11 @@ def health(): return {'status':'ok','publishing_enabled':os.getenv('PUBLISHING_E
 def dashboard(): return {'counts':store.counts(),'timezone':os.getenv('TIMEZONE','America/New_York'),'publishing_enabled':os.getenv('PUBLISHING_ENABLED','false').lower()=='true','posts':store.list_posts(10)}
 @app.get('/api/posts')
 def posts(): return store.list_posts()
+@app.get('/api/analytics/overview')
+def analytics_overview():
+    from .analytics import account_insights
+    try: return account_insights()
+    except Exception as exc: raise HTTPException(status_code=502,detail=f'Instagram insights unavailable: {exc}')
 @app.post('/api/agents/run')
 def run_agents(req:GenerateRequest):
     try: return store.create_post(GrowthOrchestrator().run(req.topic,str(req.media_url),req.format))
