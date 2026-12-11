@@ -99,3 +99,19 @@ def test_invalid_topic_is_rejected(client):
         headers={"X-Admin-Key": "test-secret"},
     )
     assert response.status_code == 422
+
+
+def test_scheduler_leaves_due_posts_untouched_in_dry_run(client):
+    from app.scheduler import process_due_posts
+
+    response = client.post(
+        "/api/agents/run",
+        json=sample_payload(),
+        headers={"X-Admin-Key": "test-secret"},
+    )
+    post_id = response.json()["id"]
+    assert store.schedule_post(post_id, "2000-01-01T00:00:00+00:00")
+
+    process_due_posts()
+
+    assert store.get_post(post_id)["status"] == "scheduled"
