@@ -13,7 +13,8 @@ def create_post(p):
     now=datetime.now(timezone.utc).isoformat()
     with connect() as db:
         cur=db.execute('INSERT INTO posts(topic,format,caption,media_url,status,created_at,updated_at,agent_trace) VALUES(?,?,?,?,\'draft\',?,?,?)',(p['topic'],p['format'],p['caption'],p['media_url'],now,now,json.dumps(p.get('agent_trace',[]))))
-        return get_post(cur.lastrowid)
+        post_id=cur.lastrowid
+    return get_post(post_id)
 def get_post(pid):
     with connect() as db:
         row=db.execute('SELECT * FROM posts WHERE id=?',(pid,)).fetchone(); return dict(row) if row else None
