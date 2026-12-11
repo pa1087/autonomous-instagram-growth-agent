@@ -6,8 +6,9 @@ from dotenv import load_dotenv
 
 load_dotenv()
 
-from fastapi import FastAPI, HTTPException, Header, Depends
-from fastapi.responses import HTMLResponse
+from fastapi import FastAPI, HTTPException, Header, Depends, Request
+from fastapi.responses import HTMLResponse, RedirectResponse
+from urllib.parse import parse_qs
 from pydantic import BaseModel, Field, HttpUrl
 
 from . import store
@@ -87,6 +88,23 @@ def run_agents(req: GenerateRequest):
     except ValueError as exc:
         raise HTTPException(status_code=422, detail=str(exc))
 
+@app.post("/api/agents/run-form")
+async def run_agents_form(request: Request):
+    """Progressive-enhancement fallback for browsers where dashboard JavaScript is unavailable."""
+    raw = (await request.body()).decode("utf-8", errors="replace")
+    fields = {key: values[-1] for key, values in parse_qs(raw, keep_blank_values=True).items()}
+    require_admin(fields.get("admin_key", ""))
+    try:
+        req = GenerateRequest(
+            topic=fields.get("topic", ""),
+            media_url=fields.get("media_url", ""),
+            format=fields.get("format", "IMAGE"),
+        )
+        store.create_post(GrowthOrchestrator().run(req.topic, str(req.media_url), req.format))
+    except ValueError as exc:
+        raise HTTPException(status_code=422, detail=str(exc))
+    return RedirectResponse(url="/", status_code=303)
+
 
 @app.post("/api/posts/{post_id}/schedule", dependencies=[Depends(require_admin)])
 def schedule(post_id: int, req: ScheduleRequest):
@@ -159,7 +177,7 @@ button:disabled{opacity:.45;cursor:not-allowed}
 <div id="stats" class="grid"></div>
 
 <h2>Create a content draft</h2>
-<form id="create-form" class="card primary-form" onsubmit="event.preventDefault(); if (window.submitDraft) { window.submitDraft(event); } else { document.getElementById('create-message').textContent = 'Dashboard JavaScript did not load. Refresh the page and check the browser console.'; } return false;">
+<form id="create-form" method="post" action="/api/agents/run-form" class="card primary-form" onsubmit="event.preventDefault(); if (window.submitDraft) { window.submitDraft(event); } else { document.getElementById('create-message').textContent = 'Dashboard JavaScript did not load. Refresh the page and check the browser console.'; } return false;">
 <label>Admin API key<input name="admin_key" type="password" required autocomplete="off" placeholder="Enter ADMIN_API_KEY from your .env file"></label>
 <label>Topic<input name="topic" minlength="3" maxlength="120" required placeholder="e.g. consistency for creators"></label>
 <label>Public media URL<input name="media_url" type="url" required placeholder="https://..."></label>
