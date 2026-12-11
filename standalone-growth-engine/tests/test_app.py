@@ -20,7 +20,7 @@ def client(tmp_path, monkeypatch):
 def sample_payload():
     return {
         "topic": "building consistent habits",
-        "media_url": "https://images.unsplash.com/photo-149975ー229?auto=format&fit=crop&w=800",
+        "media_url": "https://images.unsplash.com/photo-1499750310107-5fef28a66643",
         "format": "IMAGE",
     }
 
