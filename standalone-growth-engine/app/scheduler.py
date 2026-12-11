@@ -6,6 +6,9 @@ from . import store
 from .publisher import publish
 log=logging.getLogger(__name__); _scheduler=None
 def process_due_posts():
+    if os.getenv('PUBLISHING_ENABLED','false').lower()!='true':
+        log.info('Publishing is disabled; leaving scheduled posts untouched.')
+        return
     now=datetime.now(timezone.utc).isoformat()
     for post in store.due_posts(now):
         try:
