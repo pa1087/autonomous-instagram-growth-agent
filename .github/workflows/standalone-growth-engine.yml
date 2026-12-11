@@ -1,0 +1,29 @@
+name: Standalone Growth Engine CI
+
+on:
+  push:
+    branches: [main, standalone-ai-growth-engine]
+    paths:
+      - "standalone-growth-engine/**"
+      - ".github/workflows/standalone-growth-engine.yml"
+  pull_request:
+    paths:
+      - "standalone-growth-engine/**"
+      - ".github/workflows/standalone-growth-engine.yml"
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: standalone-growth-engine
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: standalone-growth-engine/requirements.txt
+      - run: python -m pip install -r requirements.txt
+      - run: python -m compileall -q app tests
+      - run: python -m unittest discover -s tests -v
