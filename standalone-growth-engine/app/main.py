@@ -194,8 +194,18 @@ function renderPost(post){
 }
 
 async function refresh(){
-  const response = await fetch('/api/dashboard');
-  if (!response.ok) throw new Error('Could not load dashboard data.');
+  const controller = new AbortController();
+  const timeout = setTimeout(() => controller.abort(), 10000);
+  let response;
+  try {
+    response = await fetch('/api/dashboard', {signal: controller.signal, cache: 'no-store'});
+  } catch (error) {
+    if (error.name === 'AbortError') throw new Error('Dashboard API timed out after 10 seconds. Check that the Codespaces server is still running, then retry.');
+    throw new Error('Could not reach the dashboard API. Check that port 8000 is running and forwarded.');
+  } finally {
+    clearTimeout(timeout);
+  }
+  if (!response.ok) throw new Error('Dashboard API returned HTTP ' + response.status + '. Check the Codespaces terminal for the server error.');
   const data = await response.json();
   publishingEnabled = data.publishing_enabled;
   document.getElementById('stats').innerHTML =
@@ -248,7 +258,17 @@ document.getElementById('posts').addEventListener('click', async event => {
   } catch(error) { alert(error.message); button.disabled = false; }
 });
 
-refresh().catch(error => { document.getElementById('posts').textContent = error.message; });
+function showLoadError(error){
+  const posts = document.getElementById('posts');
+  posts.innerHTML = '<div class="card"><p>' + escapeHtml(error.message) + '</p><button id="retry-load" type="button">Retry loading posts</button></div>';
+}
+document.getElementById('posts').addEventListener('click', event => {
+  if (event.target && event.target.id === 'retry-load') {
+    document.getElementById('posts').innerHTML = '<div class="card">Retrying…</div>';
+    refresh().catch(showLoadError);
+  }
+});
+refresh().catch(showLoadError);
 </script>
 </body>
 </html>"""
