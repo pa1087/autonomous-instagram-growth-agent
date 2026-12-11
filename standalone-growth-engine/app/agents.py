@@ -1,43 +1,81 @@
-import re
+"""Composable growth agents with an optional live OpenAI Responses API backend."""
+import json, os, re
+from openai import OpenAI
+
+class ModelAgent:
+    def __init__(self):
+        self.enabled=bool(os.getenv("OPENAI_API_KEY"))
+        self.model=os.getenv("OPENAI_MODEL","gpt-6.2-astra")
+        self.client=OpenAI() if self.enabled else None
+
+    def generate(self, topic, media_format, research):
+        if not self.enabled:
+            idea={"hook":f"What most people overlook about {topic}",
+                  "angle":f"One practical lesson about {topic} viewers can use today."}
+            tag=re.sub(r"[^a-zA-Z0-9_]","", "".join(w.title() for w in topic.split()))
+            return {"hook":idea["hook"],"angle":idea["angle"],
+                    "caption":f"{idea['hook']}\\n\\n{idea['angle']}\\n\\nWhat has your experience been? Share your perspective below.\\n\\n#{tag} #DailyLearning #PersonalGrowth #CreatorJourney",
+                    "hashtags":[f"#{tag}","#DailyLearning","#PersonalGrowth","#CreatorJourney"],
+                    "research_status":research["research_status"],"model":"baseline"}
+        prompt={
+          "topic":topic,"format":media_format,"research_context":research,
+          "requirements":["Create one original Instagram concept and caption.","Do not invent facts, statistics, trends, or claim research that is not in the supplied context.",
+          "Avoid copyrighted quotations and imitating living creators.","Use a compelling but honest hook.","Return 3-6 relevant hashtags, each beginning with #.",
+          "Caption must be under 2200 characters."],
+          "json_schema":{"hook":"string","angle":"string","caption":"string","hashtags":["#tag"]}
+        }
+        response=self.client.responses.create(
+          model=self.model,
+          instructions="You are a careful social media strategist. Return only valid JSON matching the requested fields. Distinguish supplied research from assumptions.",
+          input=json.dumps(prompt,ensure_ascii=False),
+          text={"format":{"type":"json_object"}},
+          max_output_tokens=900
+        )
+        try: result=json.loads(response.output_text)
+        except Exception as exc: raise RuntimeError("AI response was not valid JSON.") from exc
+        for key in ("hook","angle","caption","hashtags"):
+            if key not in result: raise RuntimeError(f"AI response missing {key}.")
+        if not isinstance(result["hashtags"],list): raise RuntimeError("AI hashtags must be a list.")
+        return {**result,"research_status":research["research_status"],"model":self.model}
 
 class NicheResearchAgent:
-    name = 'niche_research'
+    name="niche_research"
     def run(self, topic):
-        return {'topic': topic.strip(), 'research_status': 'topic_seed_only',
-                'insight': f'Create useful, specific content about {topic.strip()}.'}
+        return {"topic":topic.strip(),"research_status":"topic_seed_only",
+                "insight":f"Create useful, specific content about {topic.strip()}.",
+                "sources":[]}
 
 class IdeationAgent:
-    name = 'ideation'
-    def run(self, research):
-        topic = research['topic']
-        return {'hook': f'What most people overlook about {topic}',
-                'angle': f'One practical lesson about {topic} viewers can use today.'}
+    name="ideation"
+    def run(self, generated):
+        return {"hook":generated["hook"],"angle":generated["angle"]}
 
 class CaptionAgent:
-    name = 'caption'
-    def run(self, topic, idea):
-        caption = f"{idea['hook']}\n\n{idea['angle']}\n\nWhat has your experience been? Share your perspective below."
-        tag = re.sub(r'[^a-zA-Z0-9_]', '', ''.join(w.title() for w in topic.split()))
-        return caption + f'\n\n#{tag} #DailyLearning #PersonalGrowth #CreatorJourney'
+    name="caption"
+    def run(self, generated):
+        return generated["caption"]
 
 class QualityAgent:
-    name = 'quality'
+    name="quality"
     def run(self, caption, media_url):
-        issues = []
-        if len(caption) > 2200: issues.append('Caption exceeds Instagram caption limit.')
-        if not media_url.startswith('https://'): issues.append('Media URL must be public HTTPS.')
-        if len(caption.strip()) < 20: issues.append('Caption is too short to review.')
-        return {'passed': not issues, 'issues': issues}
+        issues=[]
+        if len(caption)>2200: issues.append("Caption exceeds Instagram caption limit.")
+        if not media_url.startswith("https://"): issues.append("Media URL must be public HTTPS.")
+        if len(caption.strip())<20: issues.append("Caption is too short to review.")
+        return {"passed":not issues,"issues":issues}
 
 class GrowthOrchestrator:
-    def run(self, topic, media_url, media_format='IMAGE'):
-        research = NicheResearchAgent().run(topic)
-        idea = IdeationAgent().run(research)
-        caption = CaptionAgent().run(topic, idea)
-        quality = QualityAgent().run(caption, media_url)
-        if not quality['passed']: raise ValueError('; '.join(quality['issues']))
-        fmt = media_format.upper()
-        if fmt not in {'IMAGE', 'REEL'}: raise ValueError('format must be IMAGE or REEL')
-        trace = [{'agent':'niche_research','result':research}, {'agent':'ideation','result':idea},
-                 {'agent':'caption','result':{'caption':caption}}, {'agent':'quality','result':quality}]
-        return {'topic':topic, 'format':fmt, 'caption':caption, 'media_url':media_url, 'agent_trace':trace}
+    def run(self, topic, media_url, media_format="IMAGE"):
+        fmt=media_format.upper()
+        if fmt not in {"IMAGE","REEL"}: raise ValueError("format must be IMAGE or REEL")
+        research=NicheResearchAgent().run(topic)
+        generated=ModelAgent().generate(topic,fmt,research)
+        idea=IdeationAgent().run(generated)
+        caption=CaptionAgent().run(generated)
+        quality=QualityAgent().run(caption,media_url)
+        if not quality["passed"]: raise ValueError("; ".join(quality["issues"]))
+        trace=[{"agent":"niche_research","result":research},
+               {"agent":"ideation","result":idea},
+               {"agent":"caption","result":{"caption":caption,"hashtags":generated["hashtags"],"model":generated["model"]}},
+               {"agent":"quality","result":quality}]
+        return {"topic":topic,"format":fmt,"caption":caption,"media_url":media_url,"agent_trace":trace}
