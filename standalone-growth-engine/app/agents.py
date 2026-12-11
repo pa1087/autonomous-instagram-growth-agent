@@ -47,7 +47,7 @@ class ModelAgent:
         angle = f"One practical lesson about {topic} viewers can use today."
         tags = [f"#{tag}", "#DailyLearning", "#PersonalGrowth", "#CreatorJourney"]
         return {"hook": hook, "angle": angle,
-                "caption": f"{hook}\\n\\n{angle}\\n\\nWhat has your experience been? Share your perspective below.\\n\\n{' '.join(tags)}",
+                "caption": f"{hook}\n\n{angle}\n\nWhat has your experience been? Share your perspective below.\n\n{' '.join(tags)}",
                 "hashtags": tags, "sources": [], "research_status": research["research_status"], "model": "baseline"}
 
     def generate(self, topic, media_format, research):
@@ -60,7 +60,7 @@ class ModelAgent:
                 f"{self.ollama_url}/api/generate",
                 json={"model": self.model, "prompt": (
                     "You are a careful social media strategist. Return only valid JSON matching this schema. "
-                    "Never fabricate facts or sources. Input:\\n" + json.dumps(prompt, ensure_ascii=False)
+                    "Never fabricate facts or sources. Input:\n" + json.dumps(prompt, ensure_ascii=False)
                 ), "format": "json", "stream": False,
                     "options": {"temperature": 0.7}},
                 timeout=self.timeout,
@@ -121,7 +121,7 @@ class CaptionAgent:
         caption = generated["caption"].strip()
         tags = [tag for tag in generated.get("hashtags", []) if isinstance(tag, str) and tag.startswith("#")]
         if tags and not any(tag in caption for tag in tags):
-            caption += "\\n\\n" + " ".join(tags[:8])
+            caption += "\n\n" + " ".join(tags[:8])
         return caption
 
 
