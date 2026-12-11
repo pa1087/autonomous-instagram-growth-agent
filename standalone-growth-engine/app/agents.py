@@ -22,7 +22,7 @@ class ModelAgent:
           "requirements":["Create one original Instagram concept and caption.","Do not invent facts, statistics, trends, or claim research that is not in the supplied context.",
           "Avoid copyrighted quotations and imitating living creators.","Use a compelling but honest hook.","Return 3-6 relevant hashtags, each beginning with #.",
           "Caption must be under 2200 characters."],
-          "json_schema":{"hook":"string","angle":"string","caption":"string","hashtags":["#tag"]}
+          "json_schema":{"hook":"string","angle":"string","caption":"string","hashtags":["#tag"],"sources":[{"title":"string","url":"https://example.com"}]}
         }
         use_search=os.getenv("OPENAI_WEB_RESEARCH","false").lower()=="true"
         tools=[{"type":"web_search_preview"}] if use_search else []
@@ -59,7 +59,11 @@ class IdeationAgent:
 class CaptionAgent:
     name="caption"
     def run(self, generated):
-        return generated["caption"]
+        caption=generated["caption"].strip()
+        tags=[tag for tag in generated.get("hashtags",[]) if isinstance(tag,str) and tag.startswith("#")]
+        if tags and not any(tag in caption for tag in tags):
+            caption += "\\n\\n" + " ".join(tags[:8])
+        return caption
 
 class QualityAgent:
     name="quality"
@@ -80,8 +84,8 @@ class GrowthOrchestrator:
         caption=CaptionAgent().run(generated)
         quality=QualityAgent().run(caption,media_url)
         if not quality["passed"]: raise ValueError("; ".join(quality["issues"]))
-        trace=[{"agent":"niche_research","result":research},
+        trace=[{"agent":"niche_research","result":{**research,"research_status":generated["research_status"],"sources":generated.get("sources",[])}},
                {"agent":"ideation","result":idea},
-               {"agent":"caption","result":{"caption":caption,"hashtags":generated["hashtags"],"model":generated["model"]}},
+               {"agent":"caption","result":{"caption":caption,"hashtags":generated["hashtags"],"model":generated["model"],"response_id":generated.get("response_id")}},
                {"agent":"quality","result":quality}]
         return {"topic":topic,"format":fmt,"caption":caption,"media_url":media_url,"agent_trace":trace}
