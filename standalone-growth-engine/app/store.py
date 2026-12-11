@@ -4,7 +4,7 @@ from pathlib import Path
 DB_PATH = Path(os.getenv('DATABASE_PATH', './data/growth.db'))
 def connect():
     DB_PATH.parent.mkdir(parents=True, exist_ok=True)
-    db=sqlite3.connect(DB_PATH); db.row_factory=sqlite3.Row; return db
+    db=sqlite3.connect(DB_PATH, timeout=5); db.execute('PRAGMA busy_timeout=5000'); db.row_factory=sqlite3.Row; return db
 def init_db():
     with connect() as db:
         db.execute('''CREATE TABLE IF NOT EXISTS posts (id INTEGER PRIMARY KEY AUTOINCREMENT, topic TEXT NOT NULL, format TEXT NOT NULL, caption TEXT NOT NULL, media_url TEXT NOT NULL, status TEXT NOT NULL DEFAULT 'draft', scheduled_at TEXT, media_id TEXT, created_at TEXT NOT NULL, updated_at TEXT NOT NULL, agent_trace TEXT NOT NULL DEFAULT '[]', error TEXT)''')
