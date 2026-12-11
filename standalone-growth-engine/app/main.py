@@ -159,7 +159,7 @@ button:disabled{opacity:.45;cursor:not-allowed}
 <div id="stats" class="grid"></div>
 
 <h2>Create a content draft</h2>
-<form id="create-form" class="card primary-form">
+<form id="create-form" class="card primary-form" onsubmit="event.preventDefault(); if (window.submitDraft) { window.submitDraft(event); } else { document.getElementById('create-message').textContent = 'Dashboard JavaScript did not load. Refresh the page and check the browser console.'; } return false;">
 <label>Admin API key<input name="admin_key" type="password" required autocomplete="off" placeholder="Enter ADMIN_API_KEY from your .env file"></label>
 <label>Topic<input name="topic" minlength="3" maxlength="120" required placeholder="e.g. consistency for creators"></label>
 <label>Public media URL<input name="media_url" type="url" required placeholder="https://..."></label>
@@ -214,7 +214,7 @@ async function refresh(){
   document.getElementById('posts').innerHTML = data.posts.map(renderPost).join('') || '<div class="card">No posts yet. Create your first draft above.</div>';
 }
 
-document.getElementById('create-form').addEventListener('submit', async event => {
+window.submitDraft = async event => {
   event.preventDefault();
   const values = Object.fromEntries(new FormData(event.currentTarget));
   const key = values.admin_key;
@@ -232,7 +232,7 @@ document.getElementById('create-form').addEventListener('submit', async event =>
     message.textContent = 'Draft #' + result.id + ' created. Review it below.';
     await refresh();
   } catch(error) { message.textContent = error.message; }
-});
+};
 
 document.getElementById('posts').addEventListener('click', async event => {
   const button = event.target.closest('[data-schedule]');
