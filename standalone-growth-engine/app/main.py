@@ -3,9 +3,10 @@ from contextlib import asynccontextmanager
 from datetime import datetime, timezone
 from dotenv import load_dotenv
 load_dotenv()
-from fastapi import FastAPI, HTTPException
+from fastapi import FastAPI, HTTPException, Header, Depends
 from fastapi.responses import HTMLResponse
 from pydantic import BaseModel, Field, HttpUrl
+import hmac
 from . import store
 from .agents import GrowthOrchestrator
 from .scheduler import start_scheduler, stop_scheduler
@@ -13,6 +14,10 @@ from .scheduler import start_scheduler, stop_scheduler
 async def lifespan(app):
     store.init_db(); start_scheduler(); yield; stop_scheduler()
 app=FastAPI(title=os.getenv('APP_NAME','Instagram AI Growth Engine'),version='0.1.0',lifespan=lifespan)
+def require_admin(x_admin_key:str=Header(default='')):
+    expected=os.getenv('ADMIN_API_KEY','')
+    if not expected or not hmac.compare_digest(x_admin_key,expected):
+        raise HTTPException(status_code=401,detail='Valid X-Admin-Key header required.')
 class GenerateRequest(BaseModel):
     topic:str=Field(min_length=3,max_length=120); media_url:HttpUrl; format:str='IMAGE'
 class ScheduleRequest(BaseModel): scheduled_at:datetime
@@ -27,11 +32,11 @@ def analytics_overview():
     from .analytics import account_insights
     try: return account_insights()
     except Exception as exc: raise HTTPException(status_code=502,detail=f'Instagram insights unavailable: {exc}')
-@app.post('/api/agents/run')
+@app.post('/api/agents/run',dependencies=[Depends(require_admin)])
 def run_agents(req:GenerateRequest):
     try: return store.create_post(GrowthOrchestrator().run(req.topic,str(req.media_url),req.format))
     except ValueError as exc: raise HTTPException(status_code=422,detail=str(exc))
-@app.post('/api/posts/{post_id}/schedule')
+@app.post('/api/posts/{post_id}/schedule',dependencies=[Depends(require_admin)])
 def schedule(post_id:int,req:ScheduleRequest):
     post=store.get_post(post_id)
     if not post: raise HTTPException(status_code=404,detail='Post not found')
@@ -40,7 +45,7 @@ def schedule(post_id:int,req:ScheduleRequest):
     at=req.scheduled_at.astimezone(timezone.utc).isoformat()
     if not store.schedule_post(post_id,at): raise HTTPException(status_code=409,detail='Only draft or failed posts can be scheduled')
     return store.get_post(post_id)
-@app.post('/api/posts/{post_id}/publish-now')
+@app.post('/api/posts/{post_id}/publish-now',dependencies=[Depends(require_admin)])
 def publish_now(post_id:int):
     from .publisher import publish
     post=store.get_post(post_id)
