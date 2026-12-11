@@ -41,6 +41,5 @@ jobs:
           AI_PROVIDER: baseline
           PUBLISHING_ENABLED: "false"
           SCHEDULER_ENABLED: "false"
-        env:
           PYTHONPATH: .
         run: pytest -q
