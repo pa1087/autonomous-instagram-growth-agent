@@ -125,6 +125,8 @@ def schedule(post_id: int, req: ScheduleRequest):
 
 @app.post("/api/posts/{post_id}/publish-now", dependencies=[Depends(require_admin)])
 def publish_now(post_id: int):
+    if os.getenv("PUBLISHING_ENABLED", "false").lower() != "true":
+        raise HTTPException(status_code=403, detail="Publishing is disabled while PUBLISHING_ENABLED=false")
     from .publisher import publish
     post = store.get_post(post_id)
     if not post:
