@@ -24,19 +24,25 @@ class ModelAgent:
           "Caption must be under 2200 characters."],
           "json_schema":{"hook":"string","angle":"string","caption":"string","hashtags":["#tag"]}
         }
+        use_search=os.getenv("OPENAI_WEB_RESEARCH","false").lower()=="true"
+        tools=[{"type":"web_search_preview"}] if use_search else []
+        if use_search:
+            prompt["requirements"].append("Use web search for current public trend context. Cite source URLs in the sources array; never invent sources.")
         response=self.client.responses.create(
           model=self.model,
-          instructions="You are a careful social media strategist. Return only valid JSON matching the requested fields. Distinguish supplied research from assumptions.",
+          instructions="You are a careful social media strategist. Return only valid JSON matching the requested fields. Distinguish supplied research from assumptions. Never fabricate sources.",
           input=json.dumps(prompt,ensure_ascii=False),
           text={"format":{"type":"json_object"}},
-          max_output_tokens=900
+          tools=tools,
+          include=["web_search_call.action.sources"] if use_search else [],
+          max_output_tokens=1200
         )
         try: result=json.loads(response.output_text)
         except Exception as exc: raise RuntimeError("AI response was not valid JSON.") from exc
         for key in ("hook","angle","caption","hashtags"):
             if key not in result: raise RuntimeError(f"AI response missing {key}.")
         if not isinstance(result["hashtags"],list): raise RuntimeError("AI hashtags must be a list.")
-        return {**result,"research_status":research["research_status"],"model":self.model}
+        return {**result,"research_status":"web_search" if use_search else research["research_status"],"model":self.model,"response_id":response.id}
 
 class NicheResearchAgent:
     name="niche_research"
