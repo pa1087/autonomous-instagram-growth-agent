@@ -211,5 +211,16 @@
     "media_id": "18103521281538594",
     "image": "assets/published/2026-12-11-accept-imperfection.jpg",
     "published_at": "2026-12-11T01:57:53.339592-05:00"
+  },
+  {
+    "date": "2026-12-11",
+    "slot": "mahabharata",
+    "content_id": "gita-fearlessness",
+    "media_id": "18388044991236882",
+    "media_type": "REEL",
+    "audio_source": "assets/music/krishna-mahabharata-flute.mp3",
+    "image": "assets/published/mahabharata-reel-20261211-021541.jpg",
+    "video": "assets/published/mahabharata-reel-20261211-021541.mp4",
+    "published_at": "2026-12-11T02:15:41.661923-05:00"
   }
 ]
