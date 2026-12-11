@@ -108,6 +108,8 @@ async def run_agents_form(request: Request):
 
 @app.post("/api/posts/{post_id}/schedule", dependencies=[Depends(require_admin)])
 def schedule(post_id: int, req: ScheduleRequest):
+    if os.getenv("PUBLISHING_ENABLED", "false").lower() != "true":
+        raise HTTPException(status_code=403, detail="Scheduling is disabled while PUBLISHING_ENABLED=false")
     post = store.get_post(post_id)
     if not post:
         raise HTTPException(status_code=404, detail="Post not found")
@@ -177,7 +179,7 @@ button:disabled{opacity:.45;cursor:not-allowed}
 <div id="stats" class="grid"></div>
 
 <h2>Create a content draft</h2>
-<form id="create-form" method="post" action="/api/agents/run-form" class="card primary-form" onsubmit="event.preventDefault(); if (window.submitDraft) { window.submitDraft(event); } else { document.getElementById('create-message').textContent = 'Dashboard JavaScript did not load. Refresh the page and check the browser console.'; } return false;">
+<form id="create-form" method="post" action="/api/agents/run-form" class="card primary-form" onsubmit="if (window.submitDraft) { event.preventDefault(); window.submitDraft(event); return false; }">
 <label>Admin API key<input name="admin_key" type="password" required autocomplete="off" placeholder="Enter ADMIN_API_KEY from your .env file"></label>
 <label>Topic<input name="topic" minlength="3" maxlength="120" required placeholder="e.g. consistency for creators"></label>
 <label>Public media URL<input name="media_url" type="url" required placeholder="https://..."></label>
