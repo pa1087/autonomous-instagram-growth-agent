@@ -222,5 +222,13 @@
     "image": "assets/published/mahabharata-reel-20261211-021541.jpg",
     "video": "assets/published/mahabharata-reel-20261211-021541.mp4",
     "published_at": "2026-12-11T02:15:41.661923-05:00"
+  },
+  {
+    "date": "2026-12-12",
+    "slot": "ikigai",
+    "content_id": "kindness",
+    "media_id": "17988170796127659",
+    "image": "assets/published/2026-12-12-kindness.jpg",
+    "published_at": "2026-12-12T01:56:21.241855-05:00"
   }
 ]
