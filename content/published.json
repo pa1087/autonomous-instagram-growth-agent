@@ -230,5 +230,16 @@
     "media_id": "17988170796127659",
     "image": "assets/published/2026-12-12-kindness.jpg",
     "published_at": "2026-12-12T01:56:21.241855-05:00"
+  },
+  {
+    "date": "2026-12-12",
+    "slot": "mahabharata",
+    "content_id": "gita-equal-vision",
+    "media_id": "18436323019158251",
+    "media_type": "REEL",
+    "audio_source": "assets/music/krishna-mahabharata-flute.mp3",
+    "image": "assets/published/mahabharata-reel-20261212-021154.jpg",
+    "video": "assets/published/mahabharata-reel-20261212-021154.mp4",
+    "published_at": "2026-12-12T02:11:54.801071-05:00"
   }
 ]
