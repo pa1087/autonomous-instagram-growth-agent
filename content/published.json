@@ -249,5 +249,16 @@
     "media_id": "18129767101943973",
     "image": "assets/published/2026-12-13-begin-again.jpg",
     "published_at": "2026-12-13T00:30:27.033224-05:00"
+  },
+  {
+    "date": "2026-12-13",
+    "slot": "mahabharata",
+    "content_id": "arjuna-listening",
+    "media_id": "17958344640342248",
+    "media_type": "REEL",
+    "audio_source": "assets/music/krishna-mahabharata-flute.mp3",
+    "image": "assets/published/mahabharata-reel-20261213-004335.jpg",
+    "video": "assets/published/mahabharata-reel-20261213-004335.mp4",
+    "published_at": "2026-12-13T00:43:35.430294-05:00"
   }
 ]
