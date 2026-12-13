@@ -241,5 +241,13 @@
     "image": "assets/published/mahabharata-reel-20261212-021154.jpg",
     "video": "assets/published/mahabharata-reel-20261212-021154.mp4",
     "published_at": "2026-12-12T02:11:54.801071-05:00"
+  },
+  {
+    "date": "2026-12-13",
+    "slot": "ikigai",
+    "content_id": "begin-again",
+    "media_id": "18129767101943973",
+    "image": "assets/published/2026-12-13-begin-again.jpg",
+    "published_at": "2026-12-13T00:30:27.033224-05:00"
   }
 ]
