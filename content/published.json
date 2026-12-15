@@ -268,5 +268,16 @@
     "media_id": "18141929144507734",
     "image": "assets/published/2026-12-15-small-joys.jpg",
     "published_at": "2026-12-15T06:10:46.754146-05:00"
+  },
+  {
+    "date": "2026-12-15",
+    "slot": "mahabharata",
+    "content_id": "gita-steadfast-effort",
+    "media_id": "18174621847482385",
+    "media_type": "REEL",
+    "audio_source": "assets/music/krishna-mahabharata-flute.mp3",
+    "image": "assets/published/mahabharata-reel-20261215-063840.jpg",
+    "video": "assets/published/mahabharata-reel-20261215-063840.mp4",
+    "published_at": "2026-12-15T06:38:40.832886-05:00"
   }
 ]
