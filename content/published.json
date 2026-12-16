@@ -288,5 +288,13 @@
     "media_type": "IMAGE",
     "image": "assets/published/telugu-quote-20261215-233910.jpg",
     "published_at": "2026-12-15T23:39:10.441491-05:00"
+  },
+  {
+    "date": "2026-12-16",
+    "slot": "ikigai",
+    "content_id": "slow-progress",
+    "media_id": "18046695893640595",
+    "image": "assets/published/2026-12-16-slow-progress.jpg",
+    "published_at": "2026-12-16T01:53:25.887129-05:00"
   }
 ]
