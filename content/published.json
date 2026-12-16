@@ -279,5 +279,14 @@
     "image": "assets/published/mahabharata-reel-20261215-063840.jpg",
     "video": "assets/published/mahabharata-reel-20261215-063840.mp4",
     "published_at": "2026-12-15T06:38:40.832886-05:00"
+  },
+  {
+    "date": "2026-12-15",
+    "slot": "telugu_quote",
+    "content_id": "telugu-mahabharata-joy-distance-20261215",
+    "media_id": "18139721176736318",
+    "media_type": "IMAGE",
+    "image": "assets/published/telugu-quote-20261215-233910.jpg",
+    "published_at": "2026-12-15T23:39:10.441491-05:00"
   }
 ]
