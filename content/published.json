@@ -296,5 +296,16 @@
     "media_id": "18046695893640595",
     "image": "assets/published/2026-12-16-slow-progress.jpg",
     "published_at": "2026-12-16T01:53:25.887129-05:00"
+  },
+  {
+    "date": "2026-12-16",
+    "slot": "mahabharata",
+    "content_id": "draupadi-dignity",
+    "media_id": "18261427213308189",
+    "media_type": "REEL",
+    "audio_source": "assets/music/krishna-mahabharata-flute.mp3",
+    "image": "assets/published/mahabharata-reel-20261216-020820.jpg",
+    "video": "assets/published/mahabharata-reel-20261216-020820.mp4",
+    "published_at": "2026-12-16T02:08:20.444336-05:00"
   }
 ]
