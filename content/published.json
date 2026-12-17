@@ -307,5 +307,13 @@
     "image": "assets/published/mahabharata-reel-20261216-020820.jpg",
     "video": "assets/published/mahabharata-reel-20261216-020820.mp4",
     "published_at": "2026-12-16T02:08:20.444336-05:00"
+  },
+  {
+    "date": "2026-12-17",
+    "slot": "ikigai",
+    "content_id": "stay-connected",
+    "media_id": "18112507739204267",
+    "image": "assets/published/2026-12-17-stay-connected.jpg",
+    "published_at": "2026-12-17T13:50:37.517523-05:00"
   }
 ]
