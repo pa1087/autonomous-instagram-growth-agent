@@ -334,5 +334,16 @@
     "media_id": "18124780397057617",
     "image": "assets/published/2026-12-18-rest-without-guilt.jpg",
     "published_at": "2026-12-18T13:38:34.304283-05:00"
+  },
+  {
+    "date": "2026-12-18",
+    "slot": "mahabharata",
+    "content_id": "gita-detachment",
+    "media_id": "18662146669008807",
+    "media_type": "REEL",
+    "audio_source": "assets/music/krishna-mahabharata-flute.mp3",
+    "image": "assets/published/mahabharata-reel-20261218-141209.jpg",
+    "video": "assets/published/mahabharata-reel-20261218-141209.mp4",
+    "published_at": "2026-12-18T14:12:09.756035-05:00"
   }
 ]
