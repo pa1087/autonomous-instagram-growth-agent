@@ -353,5 +353,16 @@
     "media_id": "18183014737453878",
     "image": "assets/published/2026-12-19-craft-patience.jpg",
     "published_at": "2026-12-19T13:06:07.405177-05:00"
+  },
+  {
+    "date": "2026-12-19",
+    "slot": "mahabharata",
+    "content_id": "gita-faith-and-effort",
+    "media_id": "18007223654808070",
+    "media_type": "REEL",
+    "audio_source": "assets/music/krishna-mahabharata-flute.mp3",
+    "image": "assets/published/mahabharata-reel-20261219-134300.jpg",
+    "video": "assets/published/mahabharata-reel-20261219-134300.mp4",
+    "published_at": "2026-12-19T13:43:00.476933-05:00"
   }
 ]
