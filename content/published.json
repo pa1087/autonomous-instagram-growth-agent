@@ -372,5 +372,16 @@
     "media_id": "18363602296270652",
     "image": "assets/published/2026-12-20-focus-on-one-thing.jpg",
     "published_at": "2026-12-20T13:08:43.746628-05:00"
+  },
+  {
+    "date": "2026-12-20",
+    "slot": "mahabharata",
+    "content_id": "gita-inner-strength",
+    "media_id": "18020414445005320",
+    "media_type": "REEL",
+    "audio_source": "assets/music/krishna-mahabharata-flute.mp3",
+    "image": "assets/published/mahabharata-reel-20261220-134435.jpg",
+    "video": "assets/published/mahabharata-reel-20261220-134435.mp4",
+    "published_at": "2026-12-20T13:44:35.424037-05:00"
   }
 ]
