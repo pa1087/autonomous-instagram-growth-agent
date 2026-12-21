@@ -391,5 +391,16 @@
     "media_id": "18349519708273713",
     "image": "assets/published/2026-12-21-purpose-in-the-present.jpg",
     "published_at": "2026-12-21T16:56:23.624749-05:00"
+  },
+  {
+    "date": "2026-12-21",
+    "slot": "mahabharata",
+    "content_id": "gita-sattva",
+    "media_id": "18120635924144362",
+    "media_type": "REEL",
+    "audio_source": "assets/music/krishna-mahabharata-flute.mp3",
+    "image": "assets/published/mahabharata-reel-20261221-171156.jpg",
+    "video": "assets/published/mahabharata-reel-20261221-171156.mp4",
+    "published_at": "2026-12-21T17:11:56.261236-05:00"
   }
 ]
