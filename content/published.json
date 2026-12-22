@@ -410,5 +410,16 @@
     "media_id": "17879867565638326",
     "image": "assets/published/2026-12-22-serve-others.jpg",
     "published_at": "2026-12-22T15:12:56.602091-05:00"
+  },
+  {
+    "date": "2026-12-22",
+    "slot": "mahabharata",
+    "content_id": "vidura-wisdom",
+    "media_id": "18127780375733635",
+    "media_type": "REEL",
+    "audio_source": "assets/music/krishna-mahabharata-flute.mp3",
+    "image": "assets/published/mahabharata-reel-20261222-153015.jpg",
+    "video": "assets/published/mahabharata-reel-20261222-153015.mp4",
+    "published_at": "2026-12-22T15:30:15.395497-05:00"
   }
 ]
