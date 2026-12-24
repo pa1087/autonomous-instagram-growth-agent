@@ -448,5 +448,16 @@
     "media_id": "17928032277225261",
     "image": "assets/published/2026-12-24-value-of-routine.jpg",
     "published_at": "2026-12-24T14:46:20.320015-05:00"
+  },
+  {
+    "date": "2026-12-24",
+    "slot": "mahabharata",
+    "content_id": "yudhishthira-dharma",
+    "media_id": "17987695530131786",
+    "media_type": "REEL",
+    "audio_source": "assets/music/krishna-mahabharata-flute.mp3",
+    "image": "assets/published/mahabharata-reel-20261224-151121.jpg",
+    "video": "assets/published/mahabharata-reel-20261224-151121.mp4",
+    "published_at": "2026-12-24T15:11:21.966064-05:00"
   }
 ]
