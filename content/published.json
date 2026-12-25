@@ -467,5 +467,16 @@
     "media_id": "18494747746119019",
     "image": "assets/published/2026-12-25-healthy-rhythm.jpg",
     "published_at": "2026-12-25T14:33:51.672967-05:00"
+  },
+  {
+    "date": "2026-12-25",
+    "slot": "mahabharata",
+    "content_id": "arjuna-doubt",
+    "media_id": "18107000405408329",
+    "media_type": "REEL",
+    "audio_source": "assets/music/krishna-mahabharata-flute.mp3",
+    "image": "assets/published/mahabharata-reel-20261225-150329.jpg",
+    "video": "assets/published/mahabharata-reel-20261225-150329.mp4",
+    "published_at": "2026-12-25T15:03:29.791395-05:00"
   }
 ]
