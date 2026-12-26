@@ -486,5 +486,16 @@
     "media_id": "18515619316102344",
     "image": "assets/published/2026-12-26-quiet-confidence.jpg",
     "published_at": "2026-12-26T13:38:04.375506-05:00"
+  },
+  {
+    "date": "2026-12-26",
+    "slot": "mahabharata",
+    "content_id": "gita-action",
+    "media_id": "18082643180455582",
+    "media_type": "REEL",
+    "audio_source": "assets/music/krishna-mahabharata-flute.mp3",
+    "image": "assets/published/mahabharata-reel-20261226-140158.jpg",
+    "video": "assets/published/mahabharata-reel-20261226-140158.mp4",
+    "published_at": "2026-12-26T14:01:58.771693-05:00"
   }
 ]
