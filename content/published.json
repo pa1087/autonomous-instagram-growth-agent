@@ -497,5 +497,13 @@
     "image": "assets/published/mahabharata-reel-20261226-140158.jpg",
     "video": "assets/published/mahabharata-reel-20261226-140158.mp4",
     "published_at": "2026-12-26T14:01:58.771693-05:00"
+  },
+  {
+    "date": "2026-12-27",
+    "slot": "ikigai",
+    "content_id": "meaningful-work",
+    "media_id": "18420650362088542",
+    "image": "assets/published/2026-12-27-meaningful-work.jpg",
+    "published_at": "2026-12-27T13:42:25.446426-05:00"
   }
 ]
