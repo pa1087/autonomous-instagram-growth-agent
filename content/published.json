@@ -543,5 +543,16 @@
     "media_id": "18134753186477381",
     "image": "assets/published/2026-12-29-keep-showing-up.jpg",
     "published_at": "2026-12-29T16:03:36.941634-05:00"
+  },
+  {
+    "date": "2026-12-29",
+    "slot": "mahabharata",
+    "content_id": "gita-devotion",
+    "media_id": "17993329103878676",
+    "media_type": "REEL",
+    "audio_source": "assets/music/krishna-mahabharata-flute.mp3",
+    "image": "assets/published/mahabharata-reel-20261229-162812.jpg",
+    "video": "assets/published/mahabharata-reel-20261229-162812.mp4",
+    "published_at": "2026-12-29T16:28:12.769760-05:00"
   }
 ]
