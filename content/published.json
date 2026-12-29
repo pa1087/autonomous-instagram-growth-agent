@@ -535,5 +535,13 @@
     "image": "assets/published/mahabharata-reel-20261228-185544.jpg",
     "video": "assets/published/mahabharata-reel-20261228-185544.mp4",
     "published_at": "2026-12-28T18:55:44.775400-05:00"
+  },
+  {
+    "date": "2026-12-29",
+    "slot": "ikigai",
+    "content_id": "keep-showing-up",
+    "media_id": "18134753186477381",
+    "image": "assets/published/2026-12-29-keep-showing-up.jpg",
+    "published_at": "2026-12-29T16:03:36.941634-05:00"
   }
 ]
