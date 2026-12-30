@@ -562,5 +562,16 @@
     "media_id": "18020951204756205",
     "image": "assets/published/2026-12-30-less-comparison.jpg",
     "published_at": "2026-12-30T15:32:59.166479-05:00"
+  },
+  {
+    "date": "2026-12-30",
+    "slot": "mahabharata",
+    "content_id": "gita-duty",
+    "media_id": "17987179059130913",
+    "media_type": "REEL",
+    "audio_source": "assets/music/krishna-mahabharata-flute.mp3",
+    "image": "assets/published/mahabharata-reel-20261230-155213.jpg",
+    "video": "assets/published/mahabharata-reel-20261230-155213.mp4",
+    "published_at": "2026-12-30T15:52:13.074045-05:00"
   }
 ]
