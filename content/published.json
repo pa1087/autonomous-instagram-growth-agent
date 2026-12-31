@@ -573,5 +573,13 @@
     "image": "assets/published/mahabharata-reel-20261230-155213.jpg",
     "video": "assets/published/mahabharata-reel-20261230-155213.mp4",
     "published_at": "2026-12-30T15:52:13.074045-05:00"
+  },
+  {
+    "date": "2026-12-31",
+    "slot": "ikigai",
+    "content_id": "choose-focus",
+    "media_id": "18142527349738663",
+    "image": "assets/published/2026-12-31-choose-focus.jpg",
+    "published_at": "2026-12-31T15:47:15.222443-05:00"
   }
 ]
