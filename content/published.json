@@ -600,5 +600,16 @@
     "media_id": "18019471949764881",
     "image": "assets/published/2027-01-01-make-time-for-health.jpg",
     "published_at": "2027-01-01T16:09:51.664241-05:00"
+  },
+  {
+    "date": "2027-01-01",
+    "slot": "mahabharata",
+    "content_id": "gita-self-mastery",
+    "media_id": "18519061171108265",
+    "media_type": "REEL",
+    "audio_source": "assets/music/krishna-mahabharata-flute.mp3",
+    "image": "assets/published/mahabharata-reel-20270101-162635.jpg",
+    "video": "assets/published/mahabharata-reel-20270101-162635.mp4",
+    "published_at": "2027-01-01T16:26:35.595684-05:00"
   }
 ]
