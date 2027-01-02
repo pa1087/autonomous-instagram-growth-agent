@@ -611,5 +611,13 @@
     "image": "assets/published/mahabharata-reel-20270101-162635.jpg",
     "video": "assets/published/mahabharata-reel-20270101-162635.mp4",
     "published_at": "2027-01-01T16:26:35.595684-05:00"
+  },
+  {
+    "date": "2027-01-02",
+    "slot": "ikigai",
+    "content_id": "protect-attention",
+    "media_id": "18094610243558270",
+    "image": "assets/published/2027-01-02-protect-attention.jpg",
+    "published_at": "2027-01-02T14:13:21.723196-05:00"
   }
 ]
